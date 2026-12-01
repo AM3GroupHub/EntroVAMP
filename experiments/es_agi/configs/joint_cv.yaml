@@ -1,0 +1,38 @@
+# Train the joint AgI CV model (run/02_train.sh): loss = mean over the three blocks of
+# [ -VAMP2_b(Ag) + lambda_ce * CE_b(3 classes: alpha | cubic | hcp) ], the CE on the t frame
+# only, with a 1e-30 floor on the class mass (hence precision 32); the partition comes from
+# ../system.yaml. Not transcribed: early_stop_patience 10 (the paper's run was best at epoch 7
+# and stopped at epoch 17); a retrain here runs all 40 epochs.
+system: ../system.yaml
+checkpoint_dir: checkpoints/agi_es
+data:
+  npz_path: enhanced_sampling/AgI_380K/datasets/agi_joint_mh1_380.npz   # block_names [alpha, cubic, hcp]
+  lag: 30  # frames on the 10 fs grid -> 0.3 ps
+  val_frac: 0.1
+  test_frac: 0.1
+model:
+  encoder_type: get
+  use_pbc: true
+  head_hidden_dim: null    # Linear head
+  num_states_per_element: {Ag: 14}  # no I entry: iodine is graph context, no head
+  get: {dim: 64, n_layers: 4, num_heads: 16, num_rbf: 32, max_radius: 5.0}
+loss:
+  vamp2_eps: 1.0e-06
+  lambda_ce: 1.0
+  ce_element: Ag
+  ce_endpoints: t          # the fork's MultiPhaseLitModule: CE on the t frame only
+  ce_eps: 1.0e-30          # ... with a 1e-30 floor on the class mass
+training:
+  task_name: agi_joint_kag14_mh1_380
+  seed: 42
+  batch_size: 16  # per block
+  num_epochs: 40
+  learning_rate: 1.0e-3
+  weight_decay: 0.0
+  lr_warmup_epochs: 3
+  anneal_epochs: 37        # warmup + anneal = num_epochs
+  eta_min: 1.0e-6
+  num_workers: 2           # per block loader
+  gradient_clip_val: 1.0
+  precision: 32  # not 16-true: there the 1e-30 floor flushes to 0 and the CE is inf
+  check_val_every_n_epoch: 1

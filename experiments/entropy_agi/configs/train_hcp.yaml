@@ -1,0 +1,41 @@
+# Train the per-site model of hcp AgI at 400 K (run/02_train.sh) on the trajectory under
+# $ENTROVAMP_DATA; checkpoint_dir is relative to the repository root, where the step runs.
+checkpoint_dir: checkpoints/agi
+
+data:
+  data_root: Data/AgI
+  xyz_files:
+    - hcp-AgI-NVT-400K.dump
+  type_map: {1: 47, 2: 53}   # LAMMPS type 1 = Ag, 2 = I
+  phase: hcp
+  lag: 30                    # 30 frames = 300 fs at 10 fs dumping
+  split_mode: time
+  train_ratio: 0.6
+  val_ratio: 0.1             # 120000 + 20000 frames: the decision window in system.yaml
+model:
+  encoder_type: get
+  use_pbc: true
+  head_hidden_dim: null
+  num_states_per_element: {Ag: 4, I: 1}   # K_I = 1: iodine is frozen
+  get:
+    dim: 64
+    n_layers: 3
+    num_heads: 8
+    num_rbf: 32
+    max_radius: 4.0
+loss:
+  vamp2_eps: 1.0e-06
+training:
+  task_name: AgI_persite_hcp
+  seed: 42
+  num_epochs: 50
+  anneal_epochs: 45
+  lr_warmup_epochs: 5
+  batch_size: 512
+  learning_rate: 0.0001
+  eta_min: 1.0e-06
+  weight_decay: 0.0
+  gradient_clip_val: 1.0
+  check_val_every_n_epoch: 1
+  num_workers: 4
+  precision: 32

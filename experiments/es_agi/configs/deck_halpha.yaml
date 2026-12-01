@@ -1,0 +1,26 @@
+# The h_alpha deck (run/04_deck.sh): well-tempered METAD on s_alpha, s_hcp loaded and printed
+# as a monitor; the deck the campaign's h_alpha runs ran. s_alpha is ~0.150 in alpha: this deck
+# drives it up. HEIGHT = k_B T at 380 K, 4 decimals; SIGMA = sd(s_alpha | alpha basin) / 3,
+# 7 decimals: 0.02387744989769064 / 3 -> 0.0079591.
+system: ../system.yaml
+kind: metad
+out: _deck/plumed_agi_mh1_halpha_380.dat
+plumed:
+  label: s_alpha
+  model: cv_agi_mh1_alpha.pt  # relative: copied into the run folder
+  monitors:
+    - {label: s_hcp, model: cv_agi_mh1_hcp.pt}
+  species: {SPECIES1: "1-256", SPECIES2: "257-512"}   # 256 Ag, then 256 I
+  species_to_types: [47, 53]
+  device: cuda
+  temperature: 380
+  sigma: 0.0079591
+  pace: 25
+  biasfactor: 100
+  stride: 100                         # COLVAR every 100 steps = 0.1 ps at dt = 1 fs
+  flush_stride: 500
+  fmt: "%22.16f"
+  header:
+    - "AgI h_alpha deck, transcribed by experiments/es_agi/configs/deck_halpha.yaml from"
+    - "es380_agi_halpha_s1/plumed_agi_mh1_halpha_380.dat. s_alpha is ~0 in alpha: this"
+    - "deck drives it UP. s_hcp is printed, not biased."

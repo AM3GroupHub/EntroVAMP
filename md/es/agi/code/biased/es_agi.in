@@ -1,0 +1,83 @@
+# The engine input of the AgI 380 K metadynamics runs: MACE-MH-1 (ML-IAP), a metatomic CV in PLUMED METAD.
+# -var startfile <frame> -var model <potential> -var plumedfile <arm deck> [-var TK <K>] [-var seed N: velocity seed 95000+N].
+# 10 ps unbiased NPT tri, reset_timestep 0, then fix plumed before fix npt (the barostat sees the bias virial) and 1 ns biased.
+
+log lmp.log
+
+units           metal
+atom_style      atomic
+atom_modify     map yes        # BEFORE read_data
+newton          on
+boundary        p p p
+variable        TK index 400.0
+variable        startfile index MUST_BE_SET_WITH_-var_startfile
+read_data       ${startfile}
+
+# --- plumedfile sentinel: no default -- three different arm decks share
+# --- this file, and a forgotten -var plumedfile must not silently fall back
+# --- to any one of them.
+if "$(is_defined(variable,plumedfile)) == 0" then &
+  "print 'SENTINEL-FAIL -var plumedfile not set -- pass the arm plumed deck RELATIVE to the run cwd, e.g. -var plumedfile plumed_agi_mh1_halpha.dat'" &
+  "quit 1"
+
+variable        seed  index 1
+variable        vseed equal 95000+${seed}
+
+variable        model index MUST_BE_SET_WITH_-var_model
+
+pair_style      mliap unified ${model} no
+pair_coeff      * * Ag I
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+timestep        0.001
+thermo          250
+thermo_style    custom step temp press pe vol density lx ly lz xy xz yz
+
+# --- ATOM-ORDER SENTINEL. Type order is fixed by the start .data file: 1 =
+# --- Ag (256 atoms), 2 = I (256 atoms).
+# --- The METATOMIC action's SPECIES1=1-256/SPECIES2=257-512 ranges are keyed
+# --- to this; a wrong-count start file would be silently mis-routed.
+group           Ag type 1
+group           I  type 2
+variable        nAg equal count(Ag)
+variable        nI  equal count(I)
+if "${nAg} != 256 || ${nI} != 256" then &
+  "print 'SENTINEL-FAIL atom counts: Ag=${nAg} I=${nI}, expected 256/256'" &
+  "quit 1"
+
+velocity        all create ${TK} ${vseed} mom yes rot yes dist gaussian
+
+# --- 1) UNBIASED thermalization, 10 ps NPT TRI @ 400 K (10000 steps @ 1 fs).
+#        Gives this seed's freshly re-created velocities their own
+#        Nose-Hoover chain history before the bias attaches. ---
+fix             ensth all npt temp ${TK} ${TK} 0.1 tri 1.0 1.0 1.0
+run             10000
+unfix           ensth
+reset_timestep  0
+
+# --- 2) PRODUCTION: attach the METAD bias, then a fresh npt fix + fresh
+#        dump, so the dumped trajectory is pure 400 K biased production
+#        starting at this run's step 0. fix plumed BEFORE fix npt, so the
+#        barostat sees the bias virial. ---
+thermo          500
+
+fix             pl all plumed plumedfile ${plumedfile} outfile plumed.log
+fix             ens all npt temp ${TK} ${TK} 0.1 tri 1.0 1.0 1.0
+
+# Binary restart every 100000 steps (100 ps) -- production only, alternating
+# so one complete checkpoint always survives a kill mid-write.
+restart         100000 tmp1.restart tmp2.restart
+
+# Production dump: every 100 steps (0.1 ps/frame @ dt=1fs) -> 10001 frames
+# over the full 1000000-step (1 ns) production run. 0.1 ps grid is enough
+# for ES analysis (COLVAR itself is the fine-grained record at the same
+# 0.1 ps cadence via PRINT STRIDE=100 in each arm's plumed deck).
+dump            traj all custom 100 traj.lammpstrj id type x y z vx vy vz
+dump_modify     traj sort id
+
+run             1000000
+
+write_data      final.data
+print "DONE mh1_es_agi seed=${seed} plumedfile=${plumedfile} pe=$(pe) temp=$(temp) press=$(press)"

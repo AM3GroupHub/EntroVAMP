@@ -1,0 +1,1291 @@
+# md/li3ps4/results: the Li3PS4 iso exp-cell campaign, one run per (phase, T) chain,
+# each 5 ns in four chunk files c1 (0-1 ns), c2 (to 2.5 ns), c3 (to 4 ns), c4 (to 5 ns).
+# Generated from the run folders.
+# Contract: docs/md.md, "Manifest fields". Sources of every value: md/li3ps4/README.md.
+#
+# t_eq_ps is the equilibration cut of the reference S_vib analysis: frames
+# with time STRICTLY greater than t_eq_ps (time from the first saved frame, step
+# 0) were analysed. n_frames_used is the number of frames that analysis used and
+# n_frames the count over all four chunks, both from the reference S_vib analysis.
+# n_atoms, the columns, the chunk order and the 6-step frame spacing were read
+# from each file's first two frames.
+contract: 1
+system: li3ps4
+description: Li3PS4 alpha, beta, gamma; NPT iso at 1 bar in the experimental cell shape; 300-800 K every 25 K plus 850, 900, 950, 1000 K; 5 ns per chain.
+runs:
+  - name: alpha_300K
+    phase: alpha
+    files: [alpha_300K/alpha_300K_c1_traj.dump, alpha_300K/alpha_300K_c2_traj.dump, alpha_300K/alpha_300K_c3_traj.dump, alpha_300K/alpha_300K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 300
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 1500.0
+    n_frames_used: 583333
+    notes: "t_eq 1500 ps (the reference S_vib analysis: not stationary before): the S_vib frames are t > 1500 ps, inside c2..c4; c1 (0-1000 ps) has none. The EntroVAMP models of this chain read a different frame set (t2 + c3 + c4 from step 1500000 inclusive, 583334 frames); see md/li3ps4/README.md."
+  - name: alpha_325K
+    phase: alpha
+    files: [alpha_325K/alpha_325K_c1_traj.dump, alpha_325K/alpha_325K_c2_traj.dump, alpha_325K/alpha_325K_c3_traj.dump, alpha_325K/alpha_325K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 325
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_350K
+    phase: alpha
+    files: [alpha_350K/alpha_350K_c1_traj.dump, alpha_350K/alpha_350K_c2_traj.dump, alpha_350K/alpha_350K_c3_traj.dump, alpha_350K/alpha_350K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 350
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: alpha_375K
+    phase: alpha
+    files: [alpha_375K/alpha_375K_c1_traj.dump, alpha_375K/alpha_375K_c2_traj.dump, alpha_375K/alpha_375K_c3_traj.dump, alpha_375K/alpha_375K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 375
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: alpha_400K
+    phase: alpha
+    files: [alpha_400K/alpha_400K_c1_traj.dump, alpha_400K/alpha_400K_c2_traj.dump, alpha_400K/alpha_400K_c3_traj.dump, alpha_400K/alpha_400K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 400
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: alpha_425K
+    phase: alpha
+    files: [alpha_425K/alpha_425K_c1_traj.dump, alpha_425K/alpha_425K_c2_traj.dump, alpha_425K/alpha_425K_c3_traj.dump, alpha_425K/alpha_425K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 425
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_450K
+    phase: alpha
+    files: [alpha_450K/alpha_450K_c1_traj.dump, alpha_450K/alpha_450K_c2_traj.dump, alpha_450K/alpha_450K_c3_traj.dump, alpha_450K/alpha_450K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 450
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_475K
+    phase: alpha
+    files: [alpha_475K/alpha_475K_c1_traj.dump, alpha_475K/alpha_475K_c2_traj.dump, alpha_475K/alpha_475K_c3_traj.dump, alpha_475K/alpha_475K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 475
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: alpha_500K
+    phase: alpha
+    files: [alpha_500K/alpha_500K_c1_traj.dump, alpha_500K/alpha_500K_c2_traj.dump, alpha_500K/alpha_500K_c3_traj.dump, alpha_500K/alpha_500K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 500
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_525K
+    phase: alpha
+    files: [alpha_525K/alpha_525K_c1_traj.dump, alpha_525K/alpha_525K_c2_traj.dump, alpha_525K/alpha_525K_c3_traj.dump, alpha_525K/alpha_525K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 525
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_550K
+    phase: alpha
+    files: [alpha_550K/alpha_550K_c1_traj.dump, alpha_550K/alpha_550K_c2_traj.dump, alpha_550K/alpha_550K_c3_traj.dump, alpha_550K/alpha_550K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 550
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_575K
+    phase: alpha
+    files: [alpha_575K/alpha_575K_c1_traj.dump, alpha_575K/alpha_575K_c2_traj.dump, alpha_575K/alpha_575K_c3_traj.dump, alpha_575K/alpha_575K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 575
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_600K
+    phase: alpha
+    files: [alpha_600K/alpha_600K_c1_traj.dump, alpha_600K/alpha_600K_c2_traj.dump, alpha_600K/alpha_600K_c3_traj.dump, alpha_600K/alpha_600K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 600
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_625K
+    phase: alpha
+    files: [alpha_625K/alpha_625K_c1_traj.dump, alpha_625K/alpha_625K_c2_traj.dump, alpha_625K/alpha_625K_c3_traj.dump, alpha_625K/alpha_625K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 625
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_650K
+    phase: alpha
+    files: [alpha_650K/alpha_650K_c1_traj.dump, alpha_650K/alpha_650K_c2_traj.dump, alpha_650K/alpha_650K_c3_traj.dump, alpha_650K/alpha_650K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 650
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_675K
+    phase: alpha
+    files: [alpha_675K/alpha_675K_c1_traj.dump, alpha_675K/alpha_675K_c2_traj.dump, alpha_675K/alpha_675K_c3_traj.dump, alpha_675K/alpha_675K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 675
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_700K
+    phase: alpha
+    files: [alpha_700K/alpha_700K_c1_traj.dump, alpha_700K/alpha_700K_c2_traj.dump, alpha_700K/alpha_700K_c3_traj.dump, alpha_700K/alpha_700K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 700
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_725K
+    phase: alpha
+    files: [alpha_725K/alpha_725K_c1_traj.dump, alpha_725K/alpha_725K_c2_traj.dump, alpha_725K/alpha_725K_c3_traj.dump, alpha_725K/alpha_725K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 725
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_750K
+    phase: alpha
+    files: [alpha_750K/alpha_750K_c1_traj.dump, alpha_750K/alpha_750K_c2_traj.dump, alpha_750K/alpha_750K_c3_traj.dump, alpha_750K/alpha_750K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 750
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_775K
+    phase: alpha
+    files: [alpha_775K/alpha_775K_c1_traj.dump, alpha_775K/alpha_775K_c2_traj.dump, alpha_775K/alpha_775K_c3_traj.dump, alpha_775K/alpha_775K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 775
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_800K
+    phase: alpha
+    files: [alpha_800K/alpha_800K_c1_traj.dump, alpha_800K/alpha_800K_c2_traj.dump, alpha_800K/alpha_800K_c3_traj.dump, alpha_800K/alpha_800K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 800
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_850K
+    phase: alpha
+    files: [alpha_850K/alpha_850K_c1_traj.dump, alpha_850K/alpha_850K_c2_traj.dump, alpha_850K/alpha_850K_c3_traj.dump, alpha_850K/alpha_850K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 850
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_900K
+    phase: alpha
+    files: [alpha_900K/alpha_900K_c1_traj.dump, alpha_900K/alpha_900K_c2_traj.dump, alpha_900K/alpha_900K_c3_traj.dump, alpha_900K/alpha_900K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 900
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_950K
+    phase: alpha
+    files: [alpha_950K/alpha_950K_c1_traj.dump, alpha_950K/alpha_950K_c2_traj.dump, alpha_950K/alpha_950K_c3_traj.dump, alpha_950K/alpha_950K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 950
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: alpha_1000K
+    phase: alpha
+    files: [alpha_1000K/alpha_1000K_c1_traj.dump, alpha_1000K/alpha_1000K_c2_traj.dump, alpha_1000K/alpha_1000K_c3_traj.dump, alpha_1000K/alpha_1000K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 1000
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_300K
+    phase: beta
+    files: [beta_300K/beta_300K_c1_traj.dump, beta_300K/beta_300K_c2_traj.dump, beta_300K/beta_300K_c3_traj.dump, beta_300K/beta_300K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 300
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_325K
+    phase: beta
+    files: [beta_325K/beta_325K_c1_traj.dump, beta_325K/beta_325K_c2_traj.dump, beta_325K/beta_325K_c3_traj.dump, beta_325K/beta_325K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 325
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_350K
+    phase: beta
+    files: [beta_350K/beta_350K_c1_traj.dump, beta_350K/beta_350K_c2_traj.dump, beta_350K/beta_350K_c3_traj.dump, beta_350K/beta_350K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 350
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_375K
+    phase: beta
+    files: [beta_375K/beta_375K_c1_traj.dump, beta_375K/beta_375K_c2_traj.dump, beta_375K/beta_375K_c3_traj.dump, beta_375K/beta_375K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 375
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_400K
+    phase: beta
+    files: [beta_400K/beta_400K_c1_traj.dump, beta_400K/beta_400K_c2_traj.dump, beta_400K/beta_400K_c3_traj.dump, beta_400K/beta_400K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 400
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: beta_425K
+    phase: beta
+    files: [beta_425K/beta_425K_c1_traj.dump, beta_425K/beta_425K_c2_traj.dump, beta_425K/beta_425K_c3_traj.dump, beta_425K/beta_425K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 425
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_450K
+    phase: beta
+    files: [beta_450K/beta_450K_c1_traj.dump, beta_450K/beta_450K_c2_traj.dump, beta_450K/beta_450K_c3_traj.dump, beta_450K/beta_450K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 450
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_475K
+    phase: beta
+    files: [beta_475K/beta_475K_c1_traj.dump, beta_475K/beta_475K_c2_traj.dump, beta_475K/beta_475K_c3_traj.dump, beta_475K/beta_475K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 475
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_500K
+    phase: beta
+    files: [beta_500K/beta_500K_c1_traj.dump, beta_500K/beta_500K_c2_traj.dump, beta_500K/beta_500K_c3_traj.dump, beta_500K/beta_500K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 500
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: beta_525K
+    phase: beta
+    files: [beta_525K/beta_525K_c1_traj.dump, beta_525K/beta_525K_c2_traj.dump, beta_525K/beta_525K_c3_traj.dump, beta_525K/beta_525K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 525
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_550K
+    phase: beta
+    files: [beta_550K/beta_550K_c1_traj.dump, beta_550K/beta_550K_c2_traj.dump, beta_550K/beta_550K_c3_traj.dump, beta_550K/beta_550K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 550
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_575K
+    phase: beta
+    files: [beta_575K/beta_575K_c1_traj.dump, beta_575K/beta_575K_c2_traj.dump, beta_575K/beta_575K_c3_traj.dump, beta_575K/beta_575K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 575
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_600K
+    phase: beta
+    files: [beta_600K/beta_600K_c1_traj.dump, beta_600K/beta_600K_c2_traj.dump, beta_600K/beta_600K_c3_traj.dump, beta_600K/beta_600K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 600
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_625K
+    phase: beta
+    files: [beta_625K/beta_625K_c1_traj.dump, beta_625K/beta_625K_c2_traj.dump, beta_625K/beta_625K_c3_traj.dump, beta_625K/beta_625K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 625
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_650K
+    phase: beta
+    files: [beta_650K/beta_650K_c1_traj.dump, beta_650K/beta_650K_c2_traj.dump, beta_650K/beta_650K_c3_traj.dump, beta_650K/beta_650K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 650
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_675K
+    phase: beta
+    files: [beta_675K/beta_675K_c1_traj.dump, beta_675K/beta_675K_c2_traj.dump, beta_675K/beta_675K_c3_traj.dump, beta_675K/beta_675K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 675
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_700K
+    phase: beta
+    files: [beta_700K/beta_700K_c1_traj.dump, beta_700K/beta_700K_c2_traj.dump, beta_700K/beta_700K_c3_traj.dump, beta_700K/beta_700K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 700
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_725K
+    phase: beta
+    files: [beta_725K/beta_725K_c1_traj.dump, beta_725K/beta_725K_c2_traj.dump, beta_725K/beta_725K_c3_traj.dump, beta_725K/beta_725K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 725
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_750K
+    phase: beta
+    files: [beta_750K/beta_750K_c1_traj.dump, beta_750K/beta_750K_c2_traj.dump, beta_750K/beta_750K_c3_traj.dump, beta_750K/beta_750K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 750
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_775K
+    phase: beta
+    files: [beta_775K/beta_775K_c1_traj.dump, beta_775K/beta_775K_c2_traj.dump, beta_775K/beta_775K_c3_traj.dump, beta_775K/beta_775K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 775
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_800K
+    phase: beta
+    files: [beta_800K/beta_800K_c1_traj.dump, beta_800K/beta_800K_c2_traj.dump, beta_800K/beta_800K_c3_traj.dump, beta_800K/beta_800K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 800
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_850K
+    phase: beta
+    files: [beta_850K/beta_850K_c1_traj.dump, beta_850K/beta_850K_c2_traj.dump, beta_850K/beta_850K_c3_traj.dump, beta_850K/beta_850K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 850
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_900K
+    phase: beta
+    files: [beta_900K/beta_900K_c1_traj.dump, beta_900K/beta_900K_c2_traj.dump, beta_900K/beta_900K_c3_traj.dump, beta_900K/beta_900K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 900
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: beta_950K
+    phase: beta
+    files: [beta_950K/beta_950K_c1_traj.dump, beta_950K/beta_950K_c2_traj.dump, beta_950K/beta_950K_c3_traj.dump, beta_950K/beta_950K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 950
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: beta_1000K
+    phase: beta
+    files: [beta_1000K/beta_1000K_c1_traj.dump, beta_1000K/beta_1000K_c2_traj.dump, beta_1000K/beta_1000K_c3_traj.dump, beta_1000K/beta_1000K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 1000
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: gamma_300K
+    phase: gamma
+    files: [gamma_300K/gamma_300K_c1_traj.dump, gamma_300K/gamma_300K_c2_traj.dump, gamma_300K/gamma_300K_c3_traj.dump, gamma_300K/gamma_300K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 300
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_325K
+    phase: gamma
+    files: [gamma_325K/gamma_325K_c1_traj.dump, gamma_325K/gamma_325K_c2_traj.dump, gamma_325K/gamma_325K_c3_traj.dump, gamma_325K/gamma_325K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 325
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_350K
+    phase: gamma
+    files: [gamma_350K/gamma_350K_c1_traj.dump, gamma_350K/gamma_350K_c2_traj.dump, gamma_350K/gamma_350K_c3_traj.dump, gamma_350K/gamma_350K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 350
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_375K
+    phase: gamma
+    files: [gamma_375K/gamma_375K_c1_traj.dump, gamma_375K/gamma_375K_c2_traj.dump, gamma_375K/gamma_375K_c3_traj.dump, gamma_375K/gamma_375K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 375
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_400K
+    phase: gamma
+    files: [gamma_400K/gamma_400K_c1_traj.dump, gamma_400K/gamma_400K_c2_traj.dump, gamma_400K/gamma_400K_c3_traj.dump, gamma_400K/gamma_400K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 400
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_425K
+    phase: gamma
+    files: [gamma_425K/gamma_425K_c1_traj.dump, gamma_425K/gamma_425K_c2_traj.dump, gamma_425K/gamma_425K_c3_traj.dump, gamma_425K/gamma_425K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 425
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_450K
+    phase: gamma
+    files: [gamma_450K/gamma_450K_c1_traj.dump, gamma_450K/gamma_450K_c2_traj.dump, gamma_450K/gamma_450K_c3_traj.dump, gamma_450K/gamma_450K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 450
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_475K
+    phase: gamma
+    files: [gamma_475K/gamma_475K_c1_traj.dump, gamma_475K/gamma_475K_c2_traj.dump, gamma_475K/gamma_475K_c3_traj.dump, gamma_475K/gamma_475K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 475
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_500K
+    phase: gamma
+    files: [gamma_500K/gamma_500K_c1_traj.dump, gamma_500K/gamma_500K_c2_traj.dump, gamma_500K/gamma_500K_c3_traj.dump, gamma_500K/gamma_500K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 500
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_525K
+    phase: gamma
+    files: [gamma_525K/gamma_525K_c1_traj.dump, gamma_525K/gamma_525K_c2_traj.dump, gamma_525K/gamma_525K_c3_traj.dump, gamma_525K/gamma_525K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 525
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_550K
+    phase: gamma
+    files: [gamma_550K/gamma_550K_c1_traj.dump, gamma_550K/gamma_550K_c2_traj.dump, gamma_550K/gamma_550K_c3_traj.dump, gamma_550K/gamma_550K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 550
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_575K
+    phase: gamma
+    files: [gamma_575K/gamma_575K_c1_traj.dump, gamma_575K/gamma_575K_c2_traj.dump, gamma_575K/gamma_575K_c3_traj.dump, gamma_575K/gamma_575K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 575
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_600K
+    phase: gamma
+    files: [gamma_600K/gamma_600K_c1_traj.dump, gamma_600K/gamma_600K_c2_traj.dump, gamma_600K/gamma_600K_c3_traj.dump, gamma_600K/gamma_600K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 600
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_625K
+    phase: gamma
+    files: [gamma_625K/gamma_625K_c1_traj.dump, gamma_625K/gamma_625K_c2_traj.dump, gamma_625K/gamma_625K_c3_traj.dump, gamma_625K/gamma_625K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 625
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_650K
+    phase: gamma
+    files: [gamma_650K/gamma_650K_c1_traj.dump, gamma_650K/gamma_650K_c2_traj.dump, gamma_650K/gamma_650K_c3_traj.dump, gamma_650K/gamma_650K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 650
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_675K
+    phase: gamma
+    files: [gamma_675K/gamma_675K_c1_traj.dump, gamma_675K/gamma_675K_c2_traj.dump, gamma_675K/gamma_675K_c3_traj.dump, gamma_675K/gamma_675K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 675
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_700K
+    phase: gamma
+    files: [gamma_700K/gamma_700K_c1_traj.dump, gamma_700K/gamma_700K_c2_traj.dump, gamma_700K/gamma_700K_c3_traj.dump, gamma_700K/gamma_700K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 700
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_725K
+    phase: gamma
+    files: [gamma_725K/gamma_725K_c1_traj.dump, gamma_725K/gamma_725K_c2_traj.dump, gamma_725K/gamma_725K_c3_traj.dump, gamma_725K/gamma_725K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 725
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_750K
+    phase: gamma
+    files: [gamma_750K/gamma_750K_c1_traj.dump, gamma_750K/gamma_750K_c2_traj.dump, gamma_750K/gamma_750K_c3_traj.dump, gamma_750K/gamma_750K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 750
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_775K
+    phase: gamma
+    files: [gamma_775K/gamma_775K_c1_traj.dump, gamma_775K/gamma_775K_c2_traj.dump, gamma_775K/gamma_775K_c3_traj.dump, gamma_775K/gamma_775K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 775
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_800K
+    phase: gamma
+    files: [gamma_800K/gamma_800K_c1_traj.dump, gamma_800K/gamma_800K_c2_traj.dump, gamma_800K/gamma_800K_c3_traj.dump, gamma_800K/gamma_800K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 800
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 0.0
+    n_frames_used: 833333
+  - name: gamma_850K
+    phase: gamma
+    files: [gamma_850K/gamma_850K_c1_traj.dump, gamma_850K/gamma_850K_c2_traj.dump, gamma_850K/gamma_850K_c3_traj.dump, gamma_850K/gamma_850K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 850
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: gamma_900K
+    phase: gamma
+    files: [gamma_900K/gamma_900K_c1_traj.dump, gamma_900K/gamma_900K_c2_traj.dump, gamma_900K/gamma_900K_c3_traj.dump, gamma_900K/gamma_900K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 900
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 500.0
+    n_frames_used: 750000
+  - name: gamma_950K
+    phase: gamma
+    files: [gamma_950K/gamma_950K_c1_traj.dump, gamma_950K/gamma_950K_c2_traj.dump, gamma_950K/gamma_950K_c3_traj.dump, gamma_950K/gamma_950K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 950
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 100.0
+    n_frames_used: 816667
+  - name: gamma_1000K
+    phase: gamma
+    files: [gamma_1000K/gamma_1000K_c1_traj.dump, gamma_1000K/gamma_1000K_c2_traj.dump, gamma_1000K/gamma_1000K_c3_traj.dump, gamma_1000K/gamma_1000K_c4_traj.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Li, 2: P, 3: S}
+    timestep_fs: 6
+    integration_timestep_fs: 1
+    temperature_K: 1000
+    ensemble: "NPT, isotropic Nose-Hoover barostat at 1 bar (Pdamp 1.0 ps) with the cell shape a:b:c held, thermostat Tdamp 0.1 ps"
+    pressure_bar: 1.0
+    n_frames: 833334
+    has_velocities: true
+    potential: {name: "MACE fine-tuned to r2SCAN+rVV10 (fastmace R2_S10_150), mliap fp64 export", hash: "sha256:90fccd696139b2eda1f128a886a2a83d18b0ce2326d1feb7e6102547b4a09322", file: R2_S10_150.model-mliap_lammps.pt}
+    produced_by: "Li3PS4 iso exp-cell campaign, dumps written 2026-10-30 to 2026-11-09"
+    t_eq_ps: 350.0
+    n_frames_used: 775000

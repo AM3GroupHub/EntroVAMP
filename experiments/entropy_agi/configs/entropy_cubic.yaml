@@ -1,0 +1,15 @@
+# S_config of cubic-AgI at 400 K (tab:agi_entropy). m (first_shell_cn), the
+# decision window and the report window come from ../system.yaml's phase; a key here
+# overrides them. S_loc is also given over the fixed m grid (m_scan), as information.
+# the run's encode cache, under $ENTROVAMP_DATA (the tree holding Data/ and checkpoints/)
+run_dir: checkpoints/checkpoints_AgI/AgI_persite_cubic_KAg5_I1_lag30_seed42_20260527_145118/encode_cache
+element: Ag                    # K_I = 1 by construction, so iodine contributes 0
+phase: cubic
+stride: 1
+# the report, relative to this experiment (git-ignored)
+out: _reproduce/entropy_cubic.json
+# where `entrovamp diagnose` writes its JSON, log and figures
+diagnose_out: diagnose/entropy_cubic.json
+# read by `entrovamp diagnose` only: the K rule's lag scan from the training lag (train_cubic.yaml)
+lag_scan:
+  lag_min: 30  # frames

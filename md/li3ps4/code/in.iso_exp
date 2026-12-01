@@ -1,0 +1,51 @@
+# alpha experimental-cell test (16h vs 8e+4c starters, Kaup 773 K cell and framework): step-0 gate + iso relax + 200 ps eq + ${nprod} steps NPT iso (a:b:c fixed, angles 90 deg).
+# Copy of simulation/iso_campaign/in.iso1 with the equilibration lengthened from 110 to 200 ps; nothing else changed.
+# vars: datafile, mliapmodel, temp, tag, nprod
+units           metal
+atom_style      atomic
+atom_modify     map yes
+newton          on
+boundary        p p p
+read_data       ${datafile}
+mass            1 6.941     # Li
+mass            2 30.974    # P
+mass            3 32.065    # S
+pair_style      mliap unified ${mliapmodel} 0
+pair_coeff      * * Li P S
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+timestep        0.001
+
+thermo          200
+thermo_style    custom step temp pe ke etotal press pxx pyy pzz pxy pxz pyz vol lx ly lz
+thermo_modify   flush yes
+
+# ---- step-0 gate: energy and the full virial vs the ASE reference ----
+run             0
+print           "SINGLEPOINT ${tag} pe = $(pe:%.6f) eV natoms = $(atoms)"
+print           "STRESS0 ${tag} $(pxx:%.3f) $(pyy:%.3f) $(pzz:%.3f) $(pxy:%.3f) $(pxz:%.3f) $(pyz:%.3f)"
+
+# ---- relax: ions + one uniform cell scale; a:b:c and angles stay as in the starter ----
+fix             rel all box/relax iso 1.0 vmax 0.001
+min_style       cg
+minimize        1.0e-8 1.0e-8 2000 20000
+unfix           rel
+print           "RELAXED ${tag} pe = $(pe:%.6f) eV vol = $(vol:%.3f) lx = $(lx:%.4f) ly = $(ly:%.4f) lz = $(lz:%.4f)"
+
+# ---- equilibration: 200 ps ----
+velocity        all create ${temp} 42 dist gaussian
+fix             eq all npt temp ${temp} ${temp} 0.1 iso 1.0 1.0 1.0
+run             200000
+unfix           eq
+reset_timestep  0
+
+# ---- production chunk 1: velocities dumped every 6 fs (production format) ----
+dump            d all custom 6 ${tag}_c1_traj.dump id type xu yu zu vx vy vz
+dump_modify     d sort id format line "%d %d %.4f %.4f %.4f %.5f %.5f %.5f"
+restart         50000 ${tag}.c1.restart.A ${tag}.c1.restart.B
+fix             pr all npt temp ${temp} ${temp} 0.1 iso 1.0 1.0 1.0
+run             ${nprod}
+undump          d
+unfix           pr
+write_restart   ${tag}_c1_end.restart
+print           "DONE ${tag} c1 step = $(step) pe = $(pe:%.6f) eV"

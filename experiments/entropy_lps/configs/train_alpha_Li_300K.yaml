@@ -1,0 +1,47 @@
+# Train a Li model on your own alpha 300 K run (K = 4; run/02_train.sh): the frames are the
+# first 166667 of traj_t2.dump (chunk c2 from 1.5 ns on) and of traj_c3.dump, under the data
+# root (docs/md.md, "alpha 300 K: two frame sets"). checkpoint_dir is relative to the
+# repository root, where the step runs.
+checkpoint_dir: checkpoints/li3ps4
+
+data:
+  # the reference trajectory folder for this chain: c1..c4 and the cut file t2
+  data_root: Data/LPS_ISOEXP
+  xyz_files:
+    - alpha_300K/traj_t2.dump
+    - alpha_300K/traj_c3.dump
+  max_frames: 166667
+  type_map: {1: 3, 2: 15, 3: 16}
+  phase: alpha
+  lag: 30
+  contiguous: true
+  split_mode: time
+  train_ratio: 0.6
+  val_ratio: 0.1
+model:
+  encoder_type: get
+  use_pbc: true
+  head_hidden_dim: null
+  num_states_per_element: {Li: 4}
+  get:
+    dim: 64
+    n_layers: 3
+    num_heads: 8
+    num_rbf: 32
+    max_radius: 4.0
+loss:
+  vamp2_eps: 1.0e-06
+training:
+  task_name: alpha_Li_300K_repro
+  seed: 42
+  num_epochs: 50
+  anneal_epochs: 45
+  lr_warmup_epochs: 5
+  batch_size: 256
+  learning_rate: 0.0001
+  eta_min: 1.0e-06
+  weight_decay: 0.0
+  gradient_clip_val: 1.0
+  check_val_every_n_epoch: 1
+  num_workers: 4
+  precision: 32

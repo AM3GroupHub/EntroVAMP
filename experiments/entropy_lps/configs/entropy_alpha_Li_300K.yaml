@@ -1,0 +1,16 @@
+# S_config of a Li model trained on your own alpha 300 K run with configs/train_alpha_Li_300K.yaml
+# (OWN_DATA=1: run/03_analyze.sh, run/04_diagnose.sh). The steps pass the run folder's encode
+# cache, the positions of the trained frames and where the reports go (scripts/own_data.sh).
+# m (first_shell_cn: 8), the sieve setting of Li and both windows come from ../system.yaml's
+# phase alpha.
+run_dir: null
+element: Li
+phase: alpha
+# the decision window: the train and validation part, 0.7, of the 2 x 166667 frames the train
+# config encodes (max_frames is per file); change both together
+sieve_frames: 233333
+# where `entrovamp diagnose` writes; run/04_diagnose.sh passes _reproduce/diagnose/...
+diagnose_out: null
+# read by `entrovamp diagnose` only: the K rule's lag scan from the training lag
+lag_scan:
+  lag_min: 30  # frames

@@ -1,0 +1,49 @@
+# Export the three floored-KL class CVs from the joint checkpoint (run/03_export.sh):
+# s_<phase> = mean over the 256 Ag atoms of D_KL(p_i || q^eps_<phase>), one file per phase.
+# s_alpha goes UP as a run leaves alpha (0.150 -> 4.106 cubic / 3.677 hcp). The files bake
+# the campaign's recorded q_ref (bake: recorded); the manifest records the measured one.
+# The model is the run folder run/01_fetch.sh links (checkpoints/agi_es/<run>/models/).
+system: ../system.yaml
+run: agi_es/agi_joint_kag14_mh1_380
+checkpoint: best-epoch007-loss-6.8509.ckpt
+kind: floored_kl
+format: torchscript
+symbol: Ag
+npz_path: enhanced_sampling/AgI_380K/datasets/agi_joint_mh1_380.npz
+references: [alpha, cubic, hcp]
+eps: {alpha: 0.01, cubic: 0.003, hcp: 0.0001}
+bake: recorded
+q_ref_recorded:
+  alpha: [0.22776164012824426, 0.3189034268482136, 0.2537363670283963, 0.01813904540715729,
+          0.061302969245920956, 0.010480108681929263, 0.018599550829726495, 0.013508387455830495,
+          0.017208041875657908, 0.01089771931239229, 0.012999302182571528, 0.010805391618311377,
+          0.008215281052497537, 0.01744276833314786]
+  cubic: [0.001796744422407985, 0.0014709762434576609, 0.0010905833026859657, 0.00020848988635107429,
+          0.0005130813591326481, 0.8768825448164222, 0.01270957175827552, 0.004582327388290876,
+          0.0014337879949226655, 0.0040608229347260105, 0.040745854070414485, 0.04207404324403837,
+          0.011619482163836656, 0.0008116904150284309]
+  hcp: [0.01139577226757883, 0.00388734632747376, 0.003662078153557656, 0.0014793021532530208,
+        0.0027011216359503157, 0.07206298603542013, 0.01192667403750536, 0.006756872674505181,
+        0.0033252004640770658, 0.015689846086076185, 0.41829332328927915, 0.3960101556381851,
+        0.04528207817291606, 0.007527243064242248]
+# the basin-anchor table the campaign measured (its CV export record), from which the path decks are computed; the export still
+# measures its own (anchor_frames) into the manifest
+anchors_recorded:
+  alpha:
+    s_alpha: {mean: 0.15021186678781834, sd: 0.02387744989769064}
+    s_cubic: {mean: 4.049614378764519, sd: 0.040277314324441454}
+    s_hcp: {mean: 7.184423243529933, sd: 0.07545066875977005}
+  cubic:
+    s_alpha: {mean: 4.105989889804091, sd: 0.03444851619203622}
+    s_cubic: {mean: 0.2836616010866054, sd: 0.13136543835747835}
+    s_hcp: {mean: 7.953419182378275, sd: 0.12003255372286187}
+  hcp:
+    s_alpha: {mean: 3.677248275171945, sd: 0.15523855956737434}
+    s_cubic: {mean: 4.571393755826609, sd: 0.3605732959273517}
+    s_hcp: {mean: 0.7988519996721524, sd: 0.6294504321789979}
+q_ref_target_frames: 2000
+anchor_frames: 501
+batch_size: 64
+device: cpu
+out_dir: _export
+manifest: _export/export_manifest.json

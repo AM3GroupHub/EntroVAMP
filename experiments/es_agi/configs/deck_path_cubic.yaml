@@ -1,0 +1,31 @@
+# The path_cubic deck (run/04_deck.sh): well-tempered METAD along a straight path in the
+# (s_alpha, s_cubic) plane, from the alpha basin anchor to the cubic one, with walls across it.
+# `entrovamp.cli deck` computes every path number from the basin anchors and the eps of
+# `export:`; anchors {source: recorded} gives the campaign's deck, {source: measured} a new
+# system's (run/03_export.sh). path_recalibration_380.json is the campaign's record.
+system: ../system.yaml
+kind: path
+out: _deck/plumed_agi_mh1_path_cubic_380.dat
+export: export.yaml
+anchors: {source: recorded}
+ends: [alpha, cubic]                   # start, end: the arms start in alpha
+kappa_rule: {overshoot: 0.1, round_to: 5.0}
+plumed:
+  cvs:                                 # x, then y, of the path's plane
+    - {label: s_alpha, model: cv_agi_mh1_alpha.pt}
+    - {label: s_cubic, model: cv_agi_mh1_cubic.pt}
+  species: {SPECIES1: "1-256", SPECIES2: "257-512"}
+  species_to_types: [47, 53]
+  device: cuda
+  temperature: 380
+  path: {label: s_pac}
+  perp: {label: s_pacp}
+  walls: {half_width: 0.11}
+  pace: 25
+  biasfactor: 100
+  stride: 100
+  flush_stride: 500
+  fmt: "%22.16f"
+  header:
+    - "AgI path_cubic deck, computed by experiments/es_agi/configs/deck_path_cubic.yaml from the"
+    - "basin anchors (entrovamp.cv.path.recalibrate). s_pac runs alpha (0) -> cubic (1)."

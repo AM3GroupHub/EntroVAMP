@@ -1,0 +1,32 @@
+# The latent campaign's path_hcp deck: as deck_path_hcp.yaml, with export_latent.yaml's eps and
+# anchors_recorded. Reproduces token for token the campaign's deck
+# plumed_agi_mh1_path_hcp_ml380mlp64.dat (tests/fixtures/es_decks/).
+# MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE (deck_halpha_latent.yaml); the deck carries GRID_* although
+# the in-model engine sums the hills directly. s_path runs from ~0 (alpha) to ~1 (hcp).
+system: ../system.yaml
+kind: path
+out: _deck_latent/plumed_agi_mh1_path_hcp_ml380mlp64.dat
+export: export_latent.yaml
+anchors: {source: recorded}
+ends: [alpha, hcp]                     # start, end: the arms start in alpha
+kappa_rule: {overshoot: 0.1, round_to: 5.0}
+plumed:
+  cvs:                                 # x, then y, of the path's plane
+    - {label: s_alpha, model: IN_MODEL_LATENT_CV_NOT_A_FILE}
+    - {label: s_hcp, model: IN_MODEL_LATENT_CV_NOT_A_FILE}
+  species: {SPECIES1: "1-256", SPECIES2: "257-512"}
+  species_to_types: [47, 53]
+  device: cuda
+  temperature: 380
+  path: {label: s_path}
+  perp: {label: s_perp}
+  walls: {half_width: 0.08}
+  pace: 25
+  biasfactor: 100
+  stride: 100
+  flush_stride: 500
+  fmt: "%22.16f"
+  header:
+    - "AgI path_hcp deck of the frozen-encoder CV, computed by"
+    - "experiments/es_agi/configs/deck_path_hcp_latent.yaml from the basin anchors"
+    - "(entrovamp.cv.path.recalibrate). s_path runs alpha (0) -> hcp (1)."

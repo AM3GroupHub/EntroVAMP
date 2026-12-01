@@ -1,0 +1,26 @@
+# The latent campaign's h_alpha deck (run/08_mliap_latent.sh): well-tempered METAD on
+# s_alpha, s_hcp printed as a monitor. MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE: the CV runs
+# inside the MD engine (run/09_md_latent.sh). SIGMA = export_latent.yaml
+# anchors_recorded.alpha.s_alpha.sd 0.02017165969442873 / 3 -> 0.0067239.
+system: ../system.yaml
+kind: metad
+out: _deck_latent/plumed_agi_mh1_halpha_ml380mlp64.dat
+plumed:
+  label: s_alpha
+  model: IN_MODEL_LATENT_CV_NOT_A_FILE
+  monitors:
+    - {label: s_hcp, model: IN_MODEL_LATENT_CV_NOT_A_FILE}
+  species: {SPECIES1: "1-256", SPECIES2: "257-512"}   # 256 Ag, then 256 I
+  species_to_types: [47, 53]
+  device: cuda
+  temperature: 380
+  sigma: 0.0067239
+  pace: 25
+  biasfactor: 100
+  stride: 100
+  flush_stride: 500
+  fmt: "%22.16f"
+  header:
+    - "AgI h_alpha deck of the frozen-encoder CV, written by"
+    - "experiments/es_agi/configs/deck_halpha_latent.yaml. s_alpha is ~0 in alpha: this"
+    - "deck drives it UP. s_hcp is printed, not biased."

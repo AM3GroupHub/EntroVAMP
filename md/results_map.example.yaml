@@ -1,0 +1,26 @@
+# Example of md/results_map.yaml -- the machine-local map from manifest paths to the
+# files on THIS machine. Copy it to md/results_map.yaml (git-ignored), point each root
+# at your copy of the data, then run `python md/link_results.py`.
+#
+# For every file P listed in md/<system>/results/manifest.yaml, the link
+# md/<system>/results/P points at <root>/P (resolved to the real file). A file that
+# lives somewhere else can be named under `files:`. Roots and file targets must be
+# absolute paths. Keep only the systems whose data you have. A system is the folder's
+# path under md/: agi, li3ps4, es/agi.
+agi:
+  # holds alpha-AgI-NVT-400K.dump, hcp-AgI-NVT-400K.dump, cubic-AgI-NVT-400K.dump
+  root: /path/to/Data/AgI
+es/agi:
+  # The 380 K enhanced-sampling runs live in several trees: a prefix of the manifest
+  # path is matched in whole components and STRIPPED, so es/gnn/<run>/COLVAR links to
+  # <dir>/<run>/COLVAR. Every manifest path is linked, companions (COLVAR, HILLS,
+  # deck, CV files, log, start data) as well as trajectories.
+  prefixes:
+    es/unbiased: /path/to/mh1_runs           # agi380_<phase>_s1/traj_full.lammpstrj, final2.data
+    es/gnn: /path/to/mh1_runs                # es380_agi_<family>_s<N>/
+    es/latent: /path/to/mace_latent_es/runs  # esml380mlp64_agi_<family>_s<N>/
+li3ps4:
+  # holds <phase>_<T>K/<phase>_<T>K_c{1,2,3,4}_traj.dump for the 75 chains
+  root: /path/to/iso_expcell/runs
+  # files:
+  #   alpha_300K/alpha_300K_c1_traj.dump: /some/other/place/alpha_300K_c1_traj.dump

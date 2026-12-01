@@ -1,0 +1,31 @@
+# Train a tiny model on the 182-frame slice: wiring, not quality. A real run: the architecture
+# of experiments/entropy_lps/configs/train_alpha_Li_300K.yaml on 10^5 frames and a GPU.
+system: ../system.yaml           # type_map, data_root and the phase's files come from it
+phase: hcp
+# relative to the experiment directory; the run folder is _work/checkpoints/agi/<run>/
+checkpoint_dir: _work/checkpoints/agi   # agi: rename for your system (README.md)
+data:
+  lag: 5                         # frames (50 fs); a real run's lag is ~30 frames or more
+  split_mode: time
+  train_ratio: 0.6
+  val_ratio: 0.1                 # 0.6 + 0.1 of 182 frames is system.yaml's sieve_frames
+model:
+  encoder_type: get
+  use_pbc: true
+  num_states_per_element: {Ag: 4, I: 1}   # K per element; I = 1: no configurational S
+  get:
+    dim: 16
+    n_layers: 1
+    num_heads: 2
+    num_rbf: 8
+    max_radius: 4.0              # A; covers the Ag-I first shell (~2.8 A)
+training:
+  task_name: quickstart_hcp      # the start of the run folder's name
+  seed: 42
+  max_epochs: 3
+  batch_size: 16
+  learning_rate: 0.001
+  num_workers: 0
+  accelerator: cpu
+  devices: 1
+  enable_progress_bar: false

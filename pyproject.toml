@@ -1,0 +1,56 @@
+[build-system]
+# setuptools 77.0.1 is the oldest release on PyPI that builds the SPDX `license` string
+# and `license-files` (PEP 639) below: measured 2026-11-17, 76.1.0 rejects the string,
+# 77.0.1, 77.0.3 and 84 build it into the same metadata (77.0.0 is not on PyPI). The
+# isolated build pip makes for `pip install -e .` (the README's route and
+# env/setup_env.sh) fetches the newest setuptools.
+requires = ["setuptools>=77.0.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entrovamp"
+version = "0.1.0"
+description = "Configurational and vibrational entropy from learned local metastable states"
+readme = "README.md"
+# The package's licence, GPL-3.0-or-later (docs/licensing.md; third-party material: THIRD_PARTY.md).
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "lightning>=2.2",
+    "torchmetrics>=1.0",
+    "pyyaml>=6.0",
+    "ase>=3.22",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.5", "black>=24.0"]
+# figures/fig4_agi_es places the manuscript's schematic (a
+# committed PDF) under its page with pypdf (3.7 is the first with PdfWriter(clone_from=)
+# and merge_transformed_page(over=)). Nothing under src/ imports it, so it is an
+# extra rather than a dependency -- but a bare clone that wants to redraw the paper's
+# figures needs it, and the notebook says so. pypdfium2 rasterises the pages that
+# figures/paper_figures.ipynb shows (its PyPI metadata: "BSD-3-Clause, Apache-2.0,
+# dependency licenses", the last for the PDFium binary it bundles); without it the notebook
+# still draws every file and only prints their names.
+figures = ["pypdf>=3.7", "pypdfium2>=4.0"]
+# The enhanced-sampling code outside the package's core: the metatomic export of a CV
+# (entrovamp.cv.metatomic_wrapper) and the experiments' structure analysis (freud).
+# metatomic-torch and metatensor-torch at the versions env/setup_env.sh installs and the
+# PLUMED build was verified with; they ship prebuilt libraries per torch minor version,
+# so install torch first (env/setup_env.sh does, pinned to 2.6.0).
+es = ["freud-analysis", "metatomic-torch==0.1.17", "metatensor-torch==0.10.4"]
+# What the test suite imports beyond the dependencies: pytest -m "not slow" on a bare
+# clone is green with this extra (or with env/setup_env.sh, which installs a superset).
+test = ["entrovamp[dev,figures,es]"]
+
+[project.scripts]
+entrovamp = "entrovamp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

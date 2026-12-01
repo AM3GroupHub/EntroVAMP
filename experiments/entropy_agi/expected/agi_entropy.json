@@ -1,0 +1,68 @@
+{
+  "_source": "the manuscript: Table S8 (tab:agi_entropy) and the AgI panels of Fig. 2; S_config per AgI is twice S_config per atom",
+  "S_vib_kind": "classical",
+  "units": "J/(K mol)",
+  "phases": {
+    "alpha": {
+      "K_Ag": 5,
+      "m": 0,
+      "regime": "exchangeable",
+      "S_config_per_AgI": 9.916,
+      "S_config_per_atom": 4.958,
+      "S_vib": 69.482,
+      "total": 74.44
+    },
+    "cubic": {
+      "K_Ag": 5,
+      "m": 12,
+      "regime": "non-exchangeable",
+      "S_config_per_AgI": 1.0,
+      "S_config_per_atom": 0.5,
+      "S_vib": 66.542,
+      "total": 67.042
+    },
+    "hcp": {
+      "K_Ag": 4,
+      "m": 12,
+      "regime": "non-exchangeable",
+      "S_config_per_AgI": 0.712,
+      "S_config_per_atom": 0.356,
+      "S_vib": 67.041,
+      "total": 67.397
+    }
+  },
+  "transitions": {
+    "hcp_to_alpha": {
+      "delta_S_config": 4.602,
+      "delta_S_vib": 2.441,
+      "delta_total": 7.043,
+      "experiment": 7.4,
+      "experiment_uncertainty": 0.5
+    },
+    "cubic_to_alpha": {
+      "delta_S_config": 4.458,
+      "delta_S_vib": 2.94,
+      "delta_total": 7.398,
+      "experiment": 7.4,
+      "experiment_uncertainty": 0.5
+    }
+  },
+  "caveats": [
+    "alpha-AgI S_vib is diffusion-contaminated: the VDOS has finite g(0) from the",
+    "diffusive mode and the harmonic S integrand diverges logarithmically there.",
+    "The divergence is integrable, and the exact panel integral takes it in closed",
+    "form, so the number no longer depends on a cut (the trapezoid at a 1e-12 eV",
+    "cut, on the same one-window grid, gives 69.488). It still depends on the window:",
+    "shorter windows resolve less of the E -> 0 weight (2048-frame segments,",
+    "integrated exactly: 69.320). beta (hcp) and gamma (cubic), with small g(0),",
+    "are insensitive to the cut (trapezoid at 1e-12 eV: 67.041 / 66.542). None of",
+    "that makes alpha's a harmonic solid's S_vib, which is the real caveat on this",
+    "row.",
+    "S_e (electronic) is out of scope for the package and is not listed for AgI in",
+    "the table either."
+  ],
+  "tolerance": {
+    "S_config": 0.001,
+    "note": "the table prints 3 decimals, so equality is asserted to the printed precision"
+  }
+}

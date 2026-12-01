@@ -1,0 +1,58 @@
+{
+  "about": "The files released with the code: each under data/released/ at its path, with its size and SHA-256. scripts/fetch_data.py verifies them and copies them into a data root. No model of the entropy experiments is released.",
+  "experiments": {
+    "entropy_agi": {
+      "files": []
+    },
+    "entropy_lps": {
+      "files": []
+    },
+    "es_agi": {
+      "files": [
+        {
+          "path": "checkpoints/enhanced_sampling/training/agi_joint_kag14_mh1_380/best-epoch007-loss-6.8509.ckpt",
+          "bytes": 1687978,
+          "sha256": "c9ea8eebb4b4995096c48de424878a8a15394123d973db5d48616690f0d49fb3",
+          "what": "joint model of the three AgI CVs; run/03_export.sh exports the CVs from it"
+        },
+        {
+          "path": "checkpoints/enhanced_sampling/training/agi_joint_kag14_mh1_380/training_config.yaml",
+          "bytes": 713,
+          "sha256": "3a01a005d3ea5ffce5e2ee8e34dfa3d2210e4090d1cc1b48be2d3f5a033bd0b0",
+          "what": "the config that checkpoint was trained with"
+        },
+        {
+          "path": "checkpoints/enhanced_sampling/heads/kag14_380_mlp64_s42/head.pt",
+          "bytes": 285788,
+          "sha256": "e17d612f7eb2fa742478388ef83131a4342760282053be4405d0801ef4bc7d63",
+          "what": "state head of the latent CV (configs/export_latent.yaml)"
+        },
+        {
+          "path": "checkpoints/enhanced_sampling/cv/agi380/cv_agi_mh1_alpha.pt",
+          "bytes": 1166274,
+          "sha256": "51c93867d9ad19c7c0490ac8d7e2ef57b93be19d4b84df3d4e1bfd1cdd333049",
+          "what": "CV file of s_alpha, as the deck loads it"
+        },
+        {
+          "path": "checkpoints/enhanced_sampling/cv/agi380/cv_agi_mh1_cubic.pt",
+          "bytes": 1166604,
+          "sha256": "e5c90f28bb98818062be5100ff4f04e525aba8b486d6715d09d8b0e6cff4ea5c",
+          "what": "CV file of s_cubic, as the deck loads it"
+        },
+        {
+          "path": "checkpoints/enhanced_sampling/cv/agi380/cv_agi_mh1_hcp.pt",
+          "bytes": 1166462,
+          "sha256": "e0a1cf29f5704b72617c0e7cee3679aa9d07106dabf4e70ec67081621a78ab64",
+          "what": "CV file of s_hcp, as the deck loads it"
+        },
+        {
+          "path": "enhanced_sampling/AgI_380K/unbiased/agi380_alpha_s1/final2.data",
+          "bytes": 66966,
+          "sha256": "1dfdddbc66a9efe562ee370114f3c60fec3dbe1cc08d443d6cce812ab9849b11",
+          "what": "start configuration of every AgI run",
+          "md": "es/agi/es/unbiased/agi380_alpha_s1/final2.data"
+        }
+      ]
+    }
+  }
+}

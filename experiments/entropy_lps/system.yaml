@@ -1,0 +1,47 @@
+# Li3PS4, the iso exp-cell runs: alpha, beta, gamma, NPT at
+# 1 bar in the experimental cell shape, 300-1000 K, 5 ns per chain in four chunk files: the 75
+# runs of md/li3ps4/results/manifest.yaml. S_config is evaluated up to 800 K. What is stated
+# here is common to every point.
+name: Li3PS4
+# relative paths of a config resolve under the data root
+data_root: li3ps4
+# 6 fs between saved frames: 833334 frames per chain
+timestep_fs: 6
+# LAMMPS type -> atomic number: Li, P, S
+type_map: {1: 3, 2: 15, 3: 16}
+contiguous: true          # the four chunk files of a chain are one trajectory
+max_frames: null
+# decision window: the first 233333 frames, the models' training split (0.28)
+sieve_frames: 233333
+# report window: the first 100000 frames (600 ps) of each encoding dropped
+skip_frames: 100000
+# Li stays on S_loc at every temperature (the reference sieve-off calculation); S keeps
+# the paper's thresholds
+sieve_thresh: {Li: 0.0}
+sieve_floor_J: {Li: 0.0}
+# `entrovamp diagnose`'s own-motion check, on for S and P, over 300 ps
+own_motion_window_ps: {S: 300, P: 300}
+# m = 8 for Li and S (first_shell_cn, the key the reported m is read from): the neighbour
+# count of the paper's reference S_config, not the crystallographic first shell.
+# P has K = 1, so S_config(P) = 0.
+phases:
+  alpha:
+    files: [alpha_300K/alpha_300K_c1_traj.dump, alpha_300K/alpha_300K_c2_traj.dump,
+            alpha_300K/alpha_300K_c3_traj.dump, alpha_300K/alpha_300K_c4_traj.dump]
+    temperature_K: 300
+    first_shell_cn: {Li: 8, S: 8}
+    note: >-
+      Representative entry (the md/li3ps4 files of the 300 K chain). The 25 chains of
+      the phase are md/ runs alpha_<T>K.
+  beta:
+    files: [beta_300K/beta_300K_c1_traj.dump, beta_300K/beta_300K_c2_traj.dump,
+            beta_300K/beta_300K_c3_traj.dump, beta_300K/beta_300K_c4_traj.dump]
+    temperature_K: 300
+    first_shell_cn: {Li: 8, S: 8}
+    note: Representative entry; the chains are md/ runs beta_<T>K.
+  gamma:
+    files: [gamma_300K/gamma_300K_c1_traj.dump, gamma_300K/gamma_300K_c2_traj.dump,
+            gamma_300K/gamma_300K_c3_traj.dump, gamma_300K/gamma_300K_c4_traj.dump]
+    temperature_K: 300
+    first_shell_cn: {Li: 8, S: 8}
+    note: Representative entry; the chains are md/ runs gamma_<T>K.

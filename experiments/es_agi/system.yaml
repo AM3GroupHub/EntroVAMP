@@ -1,0 +1,132 @@
+# AgI enhanced sampling at 380 K: the joint alpha / cubic / hcp CV, the three floored-KL class
+# CVs exported from it, the 44 metadynamics runs of the GNN campaign and the 48 of the
+# MACE-latent campaign (es.campaigns), the stacking analysis and the launch step. Every step
+# of run/ reads it. phases.*.files: the dump of the md/ run es/agi/<phase>_380K_npt.
+name: AgI_380K_es
+data_root: enhanced_sampling/AgI_380K   # under $ENTROVAMP_DATA
+# 10 fs between dumped frames in the unbiased runs and on the joint npz grid, so lag 30
+# is 0.3 ps; the biased runs dump every 0.1 ps (census.py reads the spacing)
+timestep_fs: 10
+# LAMMPS type -> atomic number; type 1 is silver (ids 1-256, then 256 I)
+type_map: {1: 47, 2: 53}
+contiguous: false
+max_frames: null
+phases:
+  alpha:
+    files: [unbiased/agi380_alpha_s1/traj_full.lammpstrj]
+    temperature_K: 380
+    note: >-
+      MACE-MH-1 (matpes-r2scan), 512 atoms (256 Ag + 256 I), NPT tri at 380 K. The
+      superionic reference, the joint npz's block 0, and the start of every arm
+      (its final2.data). THE FIXED FRAME of the CV check is its dump step 250000.
+  cubic:
+    files: [unbiased/agi380_cubic_s1/traj_full.lammpstrj]
+    temperature_K: 380
+    note: >-
+      gamma-AgI (zincblende), 512 atoms, Ag ordered: the joint npz's block 1, on the
+      same 256-Ag-then-256-I ordering as alpha.
+  hcp:
+    files: [unbiased/agi380_hcp_s1/traj_full.lammpstrj]
+    temperature_K: 380
+    note: >-
+      beta-AgI (wurtzite), 432 atoms (216 + 216), Ag ordered (QC-gated at 380 K):
+      the joint npz's block 2. NOT the registered supercell, so its reference is
+      measured through the ragged-N z-path, and no exported CV can be fed this cell.
+# joint training: one block per phase, in npz order (the runner refuses another);
+# each floored-KL CV floors every state outside one block of phase_partition
+blocks:
+  - {phase: alpha, npz_block: 0}
+  - {phase: cubic, npz_block: 1}
+  - {phase: hcp,   npz_block: 2}
+phase_partition:
+  alpha: [0, 1, 2, 3, 4]
+  cubic: [5, 6, 7, 8, 9]
+  hcp: [10, 11, 12, 13]
+# the census, read by analysis/census.py
+es:
+  md_timestep_ps: 0.001        # `timestep 0.001` in every arm's log.lammps; t = (step - step0) * this
+  stride_ps: 5.0               # one a-CNA sample every 5 ps of the dump
+  sustain_ps: 20.0             # first conversion: bcc < bcc_lost for every sample in [t, t + 20)
+  min_sustain_samples: 3       # ... and at least 3 samples in that window
+  bcc_lost: 0.2                # I-sublattice a-CNA bcc fraction below which alpha is gone
+  window_ps: 50.0              # the product is read over [conv, conv + 50) and over the last 50 ps
+  agag_ordered_cut: 3.5        # Ag-Ag g(r) first peak (A) above which the Ag sublattice is ORDERED
+  kT_eV: 0.03275               # k_B T at 380 K as the harvest rounded it (bias_kT = max bias / this)
+  # classify(fcc, hcp, bcc), first match wins: bcc > 0.5 -> alpha; fcc > 0.6 and
+  # hcp < 0.2 -> gamma; hcp > 0.6 and fcc < 0.2 -> beta; fcc + hcp > 0.6 -> sd; else mixed
+  classify: {alpha_bcc: 0.5, pure: 0.6, other_below: 0.2, sd_sum: 0.6}
+  # the 44 GNN-CV runs, by chord (the CSV's `chord` column): h_alpha = METAD on s_alpha;
+  # path alpha->beta toward the hcp corner (path_hcp); path alpha->gamma toward the cubic
+  # one
+  arms:
+    h_alpha: [halpha_s1, halpha_s2, halpha_s3, halpha_s4, halpha_s5, halpha_s6,
+              halpha_s7, halpha_s8, halpha_s9, halpha_s10, halpha_s11, halpha_s12,
+              halpha_s13, halpha_s14, halpha_s15, halpha_s16, halpha_s17, halpha_s18,
+              halpha_s19, halpha_s20]
+    "path alpha->beta": [path_hcp_s1, path_hcp_s2, path_hcp_s3, path_hcp_s4, path_hcp_s5,
+                         path_hcp_s6, path_hcp_s7, path_hcp_s8, path_hcp_s9, path_hcp_s10,
+                         path_hcp_s11, path_hcp_s12, path_hcp_s13, path_hcp_s14,
+                         path_hcp_s15, path_hcp_s16, path_hcp_s17, path_hcp_s18,
+                         path_hcp_s19, path_hcp_s20]
+    "path alpha->gamma": [path_cubic_s1, path_cubic_s2, path_cubic_s3, path_cubic_s4]
+  # the other campaigns of the same census (census.py --campaign <name>): their runs and
+  # md/ prefix; latent_mlp64, the MACE-latent CV, 48 runs, md/ runs es/agi/latent_<arm>
+  campaigns:
+    latent_mlp64:
+      md_run_prefix: latent_
+      arms:
+        h_alpha: [halpha_s1, halpha_s2, halpha_s3, halpha_s4, halpha_s5, halpha_s6,
+                  halpha_s7, halpha_s8, halpha_s9, halpha_s10, halpha_s11, halpha_s12,
+                  halpha_s13, halpha_s14, halpha_s15, halpha_s16, halpha_s17, halpha_s18,
+                  halpha_s19, halpha_s20, halpha_s21, halpha_s22, halpha_s23, halpha_s24,
+                  halpha_s25, halpha_s26, halpha_s27, halpha_s28, halpha_s29, halpha_s30,
+                  halpha_s31, halpha_s32]
+        "path alpha->beta": [path_hcp_s1, path_hcp_s2, path_hcp_s3, path_hcp_s4,
+                             path_hcp_s5, path_hcp_s6, path_hcp_s7, path_hcp_s8]
+        "path alpha->gamma": [path_cubic_s1, path_cubic_s2, path_cubic_s3, path_cubic_s4,
+                              path_cubic_s5, path_cubic_s6, path_cubic_s7, path_cubic_s8]
+  # the campaign's run-folder name of a run, <arm_prefix><arm>, which run/07_md.sh writes
+  arm_prefix: es380_agi_
+  # the deck each run ran, by flavour: the basename of its `deck` companion
+  decks:
+    halpha: plumed_agi_mh1_halpha_380.dat
+    path_hcp: plumed_agi_mh1_path_hcp_380.dat
+    path_cubic: plumed_agi_mh1_path_cubic_380.dat
+  unbiased: [agi380_alpha_s1, agi380_cubic_s1, agi380_hcp_s1]
+  # the stacking classifier (analysis/stacking.py reads every key)
+  stacking:
+    type_framework: 2          # TYPE_I: LAMMPS type of iodine, the close-packed sublattice
+    # close-packed I at 380 K: interlayer spacing 3.72-3.80 A, first in-plane reciprocal
+    # shell 1.56-1.59 1/A; the spacing window is narrow so fcc {100} is not taken
+    d_min: 3.45                # A, layer spacing 2 pi / |q| of a candidate axis
+    d_max: 4.20
+    g_min: 1.35                # 1/A, |g_perp| of the first in-plane shell
+    g_max: 1.85
+    g_par_max: 0.30            # 1/A, |g . n| allowed before the ramp correction is unsafe
+    consist: 0.08              # |d / (a_inplane sqrt(2/3)) - 1| allowed
+    # over the first 32 runs: converted 0.86-0.94, unconverted 0.53-0.60; the cut sits between
+    inplane_ok: 0.70
+    layer_min: 0.35            # a candidate below this layering amplitude is not layered
+    dev_ok: 0.22               # max |step / (2 pi / 3) - nearest integer| for "ok" (else ok-noisy)
+    # |b_i| ~ 0.22-0.28 1/A against |q| ~ 1.65 1/A: Miller indices 6-9 are needed
+    hkl_max: 10
+    min_purity_ok: 0.60        # mean worst-layer a-CNA purity below this: disordered_3d
+    agree_frac: 0.6            # frames that must share the repeat unit, as a fraction
+    # the five frames read: [conv + 5, min(conv + 50, t_end - 1)] ps, or
+    # [t_end - 100, t_end - 1] for a run that never converts
+    window_start_ps: 5.0
+    window_end_ps: 50.0
+    window_frames: 5
+    unconverted_window_ps: 100.0
+  # the launch step (run/07_md.sh reads every key; run/md/es_agi.in is the engine input).
+  # The potential is named, never shipped (docs/env_es.md); 07_md.sh refuses another sha256
+  md:
+    potential:
+      name: "MACE-MH-1 matpes-r2scan, ML-IAP cuEquivariance fp32"
+      file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt
+      sha256: cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d
+    # every biased run starts from the alpha run's write_data at step 1100000
+    start: {md_run: es/agi/alpha_380K_npt, companion: start_data}
+    # LAMMPS velocity seed of replica s<N> = this + N
+    velocity_seed_offset: 95000
+    temperature_K: 380             # -var TK, as the campaign's chain script passed it

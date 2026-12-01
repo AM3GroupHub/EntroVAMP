@@ -1,0 +1,105 @@
+# PLUMED metatomic GIL patch, for the MACE-MH-1 enhanced-sampling runs.
+#
+# LICENCE OF THIS PATCH: it modifies PLUMED 2.10.0's src/metatomic/metatomic.cpp,
+# "Copyright (c) 2024 The METATOMIC-PLUMED team", distributed under the GNU Lesser
+# General Public License, version 3 or (at your option) any later version (that
+# file's header). This patch is labelled LGPL-3.0-or-later accordingly
+# (THIRD_PARTY.md).
+#
+# WHAT: patches PLUMED 2.10.0's src/metatomic/metatomic.cpp
+# (MetatomicPlumedAction::apply()) to release the CPython GIL around the
+# one torch::autograd call it makes (torch_values.backward(output_grad)).
+#
+# WHY: embedded in the same process as LAMMPS's ML-IAP `pair_style mliap`
+# Python interpreter, the calling thread can still hold the GIL when `fix
+# plumed` calls apply(), and torch's PythonEngine refuses to run backward()
+# while the GIL is held (torch/csrc/autograd/python_engine.cpp: "The autograd
+# engine was called while holding the GIL").
+#
+# HOW: the CPython symbols (Py_IsInitialized, PyGILState_Check,
+# PyEval_SaveThread/PyEval_RestoreThread) are resolved via
+# dlsym(RTLD_DEFAULT, ...), with no link-time libpython dependency. With no
+# Python in the process the lookups return NULL and the guard is a no-op. An
+# RAII class (GilReleaseGuard) releases the GIL only if the thread holds it,
+# and reacquires it on destruction, including on exceptions.
+#
+# HOW TO APPLY: from a pristine PLUMED 2.10.0 source tree:
+#   patch -p1 < plumed_metatomic_gil.patch
+# then rebuild (`make -j<N>` from the source root) and `make install`
+# into the SAME --prefix the kernel is normally installed to.
+#
+--- a/src/metatomic/metatomic.cpp
++++ b/src/metatomic/metatomic.cpp
+@@ -26,6 +26,59 @@
+ #include "core/ActionRegister.h"
+ #include "core/PlumedMain.h"
+
++// --- GIL release around torch::autograd backward -----------------------
++// Embedded in a process that also embeds CPython (LAMMPS's ML-IAP python),
++// the thread may hold the GIL here; torch refuses backward() under it.
++// CPython symbols come from dlsym(RTLD_DEFAULT): a no-op without Python.
++#include <dlfcn.h>
++
++namespace {
++
++using PyIsInitializedFn = int (*)();
++using PyGILStateCheckFn = int (*)();
++using PyEvalSaveThreadFn = void* (*)();
++using PyEvalRestoreThreadFn = void (*)(void*);
++
++// RAII guard: if (and only if) this thread actually holds the CPython
++// GIL when constructed, release it for the guard's lifetime and
++// reacquire it on destruction (including on exceptions, via RAII).
++class GilReleaseGuard {
++public:
++    GilReleaseGuard() {
++        auto py_is_initialized = reinterpret_cast<PyIsInitializedFn>(
++                                    dlsym(RTLD_DEFAULT, "Py_IsInitialized"));
++        auto py_gilstate_check = reinterpret_cast<PyGILStateCheckFn>(
++                                    dlsym(RTLD_DEFAULT, "PyGILState_Check"));
++        save_fn_ = reinterpret_cast<PyEvalSaveThreadFn>(
++                     dlsym(RTLD_DEFAULT, "PyEval_SaveThread"));
++        if (py_is_initialized != nullptr && py_gilstate_check != nullptr &&
++                save_fn_ != nullptr && py_is_initialized() != 0 &&
++                py_gilstate_check() != 0) {
++            saved_ = save_fn_();
++        }
++    }
++
++    ~GilReleaseGuard() {
++        if (saved_ != nullptr) {
++            auto py_eval_restore_thread = reinterpret_cast<PyEvalRestoreThreadFn>(
++                    dlsym(RTLD_DEFAULT, "PyEval_RestoreThread"));
++            if (py_eval_restore_thread != nullptr) {
++                py_eval_restore_thread(saved_);
++            }
++        }
++    }
++
++    GilReleaseGuard(const GilReleaseGuard&) = delete;
++    GilReleaseGuard& operator=(const GilReleaseGuard&) = delete;
++
++private:
++    PyEvalSaveThreadFn save_fn_ = nullptr;
++    void* saved_ = nullptr;
++};
++
++} // namespace
++// -------------------------------------------------------------------
++
+ //+PLUMEDOC METATOMICMOD_COLVAR METATOMIC
+ /*
+ Use arbitrary machine learning models as collective variables.
+@@ -945,7 +998,12 @@
+     this->system_->positions().mutable_grad() = torch::Tensor();
+     this->strain_.mutable_grad() = torch::Tensor();
+
+-    torch_values.backward(output_grad);
++    {
++        // release the GIL (if this thread holds it) around the one call
++        // that enters torch's autograd engine (GilReleaseGuard, above).
++        GilReleaseGuard gil_guard;
++        torch_values.backward(output_grad);
++    }
+     auto positions_grad = this->system_->positions().grad();
+     auto strain_grad = this->strain_.grad();

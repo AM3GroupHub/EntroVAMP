@@ -1,0 +1,20 @@
+{
+  "artifact": "Table S7",
+  "label": "tab:es_products",
+  "rows": ["gnn", "latent"],
+  "columns": ["stacking_disordered", "beta", "gamma", "none"],
+  "counts": {
+    "gnn": {
+      "stacking_disordered": {"value": 18, "source": "recomputed: experiments/es_agi/expected/agi_es380.json products_by_cv.h_alpha.sd"},
+      "beta": {"value": 1, "source": "recomputed: experiments/es_agi/expected/agi_es380.json products_by_cv.h_alpha.beta"},
+      "gamma": {"value": 1, "source": "recomputed: experiments/es_agi/expected/agi_es380.json products_by_cv.h_alpha.gamma"},
+      "none": {"value": 0, "source": "recomputed: experiments/es_agi/expected/agi_es380.json products_by_cv.h_alpha.none"}
+    },
+    "latent": {
+      "stacking_disordered": {"value": 27, "source": "recomputed: experiments/es_agi/expected/agi_es380_latent.json products_by_cv.h_alpha.sd"},
+      "beta": {"value": 3, "source": "recomputed: experiments/es_agi/expected/agi_es380_latent.json products_by_cv.h_alpha.beta"},
+      "gamma": {"value": 2, "source": "recomputed: experiments/es_agi/expected/agi_es380_latent.json products_by_cv.h_alpha.gamma"},
+      "none": {"value": 0, "source": "recomputed: experiments/es_agi/expected/agi_es380_latent.json products_by_cv.h_alpha.none"}
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Preserve original snapshot bytes, including their spacing and line endings.
+*.lmp -text -whitespace
+*.data -text -whitespace

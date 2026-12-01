@@ -1,0 +1,8 @@
+# Encode the trajectory with the trained model: state probabilities per atom per frame.
+checkpoint: null                 # 02_encode.sh passes step 1's checkpoint
+data:
+  data_root: .                   # under the data root (_work/data, run/env.sh)
+  xyz_files: [traj.dump]         # run/env.sh's INPUT_DUMP, linked under this name
+  type_map: {1: 47, 2: 53}       # system.yaml's; `encode` does not read the spec
+# no out_dir: the cache goes to the run folder, <run>/encode_cache/ (checkpoints/README.md)
+device: cpu

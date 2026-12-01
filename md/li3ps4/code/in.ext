@@ -1,0 +1,32 @@
+# iso-barostat campaign, 1 -> 5 ns extension piece: resumes from the previous piece's end restart and runs up to step ${endstep}.
+# Identical to ../in.cont except "run ${endstep} upto" replaces "run ${nsteps}". No reset_timestep: step numbering stays continuous.
+# vars: restartfile, mliapmodel, temp, tag, chunkid, endstep
+units           metal
+atom_modify     map yes
+boundary        p p p
+read_restart    ${restartfile}
+mass            1 6.941     # Li
+mass            2 30.974    # P
+mass            3 32.065    # S
+pair_style      mliap unified ${mliapmodel} 0
+pair_coeff      * * Li P S
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+timestep        0.001
+
+thermo          200
+thermo_style    custom step temp pe ke etotal press pxx pyy pzz pxy pxz pyz vol lx ly lz
+thermo_modify   flush yes
+
+run             0
+print           "RESUME ${tag} step = $(step) pe = $(pe:%.6f) eV vol = $(vol:%.3f)"
+
+dump            d all custom 6 ${tag}_${chunkid}_traj.dump id type xu yu zu vx vy vz
+dump_modify     d sort id format line "%d %d %.4f %.4f %.4f %.5f %.5f %.5f"
+restart         50000 ${tag}.${chunkid}.restart.A ${tag}.${chunkid}.restart.B
+fix             pr all npt temp ${temp} ${temp} 0.1 iso 1.0 1.0 1.0
+run             ${endstep} upto
+undump          d
+unfix           pr
+write_restart   ${tag}_${chunkid}_end.restart
+print           "DONE ${tag} ${chunkid} step = $(step) pe = $(pe:%.6f) eV"

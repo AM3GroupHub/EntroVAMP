@@ -1,0 +1,6 @@
+7cd8f7c911257e800113b9d824b09dbe28c4bb0bc7128a4979e87c6e744acfec  alpha/NPT/SUPERCELL.lmp
+ea61d238c20bb685a9bef66ba5caa24e8b6e51f57c9d12907dc7c7b85cbe4a92  alpha/NVT/AgI-alpha.data
+1c6d9ccd477d22e3a11dbafd91bc8d5e61637f3b8b2d96223d4363b613893e0c  cubic/NPT/SUPERCELL-cubic.lmp
+c0b35bc83fb4dd77ef458cb5a1f90ce6ec9e7311029e45032cdd8f31e256a711  cubic/NVT/AgI-cubic.data
+97b1edc96e03627cc501e25eeccd6bf2c7d7b5b75ba1e5a0b86c581f012153b1  hcp/NPT/SUPERCELL-hcp.lmp
+a38e3649aa7b444ff95dac6b24b86e054b1ee398287cdf615c0f589e6cf97084  hcp/NVT/AgI-hcp.data

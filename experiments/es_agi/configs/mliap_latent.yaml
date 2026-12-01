@@ -1,0 +1,20 @@
+# The latent campaign's in-model ML-IAP file (scripts/build_feature_mliap.py, run by
+# run/08_mliap_latent.sh): the potential, the latent head's floored-KL class CVs and the
+# metadynamics of the deck a run names in MLES_DECK, in one `pair_style mliap unified` file.
+# `archived` names the campaign's own file; `launch` is read by run/09_md_latent.sh.
+system: ../system.yaml
+export: export_latent.yaml
+out: _mliap_latent/mles_ml380mlp64.pt
+archived:
+  file: mles_ml380mlp64.pt
+  sha256: 7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e
+  built_from:
+    potential_sha256: cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d
+    head_sha256: b025471c0de7e8dd72a70e1662b837bda9b5f003d641d4ed75cbbc8dac3c4064
+    cv_params_sha256: 9cf21b70f8086918311fcc1c4bd9442d58fc0c44d196a98a234f1b5b76c5f09b
+launch:
+  run_prefix: esml380mlp64_agi_
+  decks:
+    halpha: deck_halpha_latent.yaml
+    path_hcp: deck_path_hcp_latent.yaml
+    path_cubic: deck_path_cubic_latent.yaml

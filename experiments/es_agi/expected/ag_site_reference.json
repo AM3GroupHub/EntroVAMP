@@ -1,0 +1,30 @@
+{
+  "_written_by": "analysis/ag_reference.py",
+  "what": "mean anti-site fraction (an Ag with another Ag within 3.4 A, analysis/ag_sites.py::antisite_fraction) of each unbiased 380 K run, over every 2 ps of its last 15 % (the research diagnosis page's reference selection); the levels the diagnosis page draws",
+  "phases": {
+    "alpha": {
+      "md_run": "es/agi/alpha_380K_npt",
+      "frames": 83,
+      "first_ps": 936.0,
+      "last_ps": 1100.0,
+      "antisite_mean": 0.8649755271084337,
+      "antisite_sd": 0.02404301259092353
+    },
+    "beta": {
+      "md_run": "es/agi/hcp_380K_npt",
+      "frames": 83,
+      "first_ps": 936.0,
+      "last_ps": 1100.0,
+      "antisite_mean": 0.1674475680499777,
+      "antisite_sd": 0.06849461724902774
+    },
+    "gamma": {
+      "md_run": "es/agi/cubic_380K_npt",
+      "frames": 83,
+      "first_ps": 936.0,
+      "last_ps": 1100.0,
+      "antisite_mean": 0.13107115963855423,
+      "antisite_sd": 0.045015404908298896
+    }
+  }
+}

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#PBS -N AgI400
+#PBS -l select=1:ncpus=1:mpiprocs=1:ngpus=1:mem=128gb
+#PBS -l walltime=144:00:00
+#PBS -j oe
+# Submit from md/agi/code after exporting the variables listed in md/agi/README.md.
+# Load the site's MPI, CUDA and LibTorch libraries in the batch environment.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from md/agi/code}"
+: "${PHASE:?Set PHASE to alpha, cubic or hcp}"
+: "${STAGE:?Set STAGE to NPT or NVT}"
+: "${RUNS:?Set RUNS to the absolute simulation output directory}"
+: "${MODEL:?Set MODEL to the absolute TorchScript model path}"
+arguments=("$PHASE" "$STAGE" "$RUNS/$PHASE/$STAGE" "$MODEL")
+if [[ -n "${SELECTED_DATA:-}" ]]; then
+    arguments+=("$SELECTED_DATA")
+fi
+exec bash run_stage.sh "${arguments[@]}"

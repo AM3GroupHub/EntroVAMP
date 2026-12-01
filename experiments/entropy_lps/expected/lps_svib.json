@@ -1,0 +1,26 @@
+{
+  "_source": {
+    "quantum": "The reference quantum S_vib per atom of the iso exp-cell chains (the reference S_vib recipe), copied as numbers in full precision (not distributed with this repository). These are the S_vib results the paper's Li3PS4 free energies rest on.",
+    "n_frames_used": "The same file's n_frames_used column; equal to md/li3ps4/results/manifest.yaml's n_frames_used, and to n_frames - (floor(1000 t_eq_ps / 6) + 1) with the reference t_eq_ps.",
+    "n_segments": "floor(n_frames_used / 2048): the reference nseg column, the non-overlapping 2048-frame segments, the remainder dropped.",
+    "classical": "Not stored in the reference. Computed by this package on 2026-11-14 from the same spectrum (entrovamp svib -c configs/svib_<run>.yaml, kind classical, the report's classical block) from the dumps linked under md/li3ps4/results/, and pinned at full precision; tolerance.classical_vs_pinned is the reproduction tolerance of that pin. The three 300 K values equal the classical integrals of the saved reference 300 K spectra to ~2e-11.",
+    "check": "tests/experiments/test_experiment_entropy_lps.py: each configs/svib_<run>.yaml through entrovamp's run_svib, from the dumps linked under md/li3ps4/results/, must give quantum within tolerance.quantum_vs_reference of the reference values, classical within tolerance.classical_vs_pinned of the pinned ones, and n_frames_used and n_segments exactly."
+  },
+  "unit": "J/(K mol of atoms)",
+  "segment_frames": 2048,
+  "tolerance": {
+    "quantum_vs_reference": 1e-06,
+    "classical_vs_pinned": 1e-06
+  },
+  "runs": {
+    "alpha_300K": {"phase": "alpha", "T_K": 300, "t_eq_ps": 1500.0, "n_frames": 833334, "n_frames_used": 583333, "n_segments": 284, "S_vib_quantum_reference": 25.535266154613034, "S_vib_classical_ours": 23.321831153160907},
+    "alpha_600K": {"phase": "alpha", "T_K": 600, "t_eq_ps": 0.0, "n_frames": 833334, "n_frames_used": 833333, "n_segments": 406, "S_vib_quantum_reference": 42.5584291712306, "S_vib_classical_ours": 41.978098344589796},
+    "alpha_1000K": {"phase": "alpha", "T_K": 1000, "t_eq_ps": 0.0, "n_frames": 833334, "n_frames_used": 833333, "n_segments": 406, "S_vib_quantum_reference": 57.05950268660093, "S_vib_classical_ours": 56.856840264310215},
+    "beta_300K": {"phase": "beta", "T_K": 300, "t_eq_ps": 0.0, "n_frames": 833334, "n_frames_used": 833333, "n_segments": 406, "S_vib_quantum_reference": 25.128985757745752, "S_vib_classical_ours": 22.89454724356082},
+    "beta_600K": {"phase": "beta", "T_K": 600, "t_eq_ps": 0.0, "n_frames": 833334, "n_frames_used": 833333, "n_segments": 406, "S_vib_quantum_reference": 42.19835267929588, "S_vib_classical_ours": 41.61438599744546},
+    "beta_1000K": {"phase": "beta", "T_K": 1000, "t_eq_ps": 500.0, "n_frames": 833334, "n_frames_used": 750000, "n_segments": 366, "S_vib_quantum_reference": 56.82691936606697, "S_vib_classical_ours": 56.62305371181893},
+    "gamma_300K": {"phase": "gamma", "T_K": 300, "t_eq_ps": 0.0, "n_frames": 833334, "n_frames_used": 833333, "n_segments": 406, "S_vib_quantum_reference": 23.755603913992314, "S_vib_classical_ours": 21.413062599079414},
+    "gamma_600K": {"phase": "gamma", "T_K": 600, "t_eq_ps": 0.0, "n_frames": 833334, "n_frames_used": 833333, "n_segments": 406, "S_vib_quantum_reference": 40.58365130865104, "S_vib_classical_ours": 39.973595611744344},
+    "gamma_1000K": {"phase": "gamma", "T_K": 1000, "t_eq_ps": 350.0, "n_frames": 833334, "n_frames_used": 775000, "n_segments": 378, "S_vib_quantum_reference": 58.26537112841508, "S_vib_classical_ours": 58.06812038098594}
+  }
+}

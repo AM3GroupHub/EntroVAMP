@@ -1,0 +1,9 @@
+{
+  "_source": "the paper's Table tab:entropy (main.tex), per atom, J/(K mol); AgI S_vib and totals as in Supplemental_Material.tex Table S5: classical, one Hann window over 0.6-2.0 ns, integrated exactly between the frequency points, no low-energy cut.",
+  "AgI_S_vib_kind": "classical",
+  "AgI_400K": {
+    "alpha":  {"S_vib": 69.482, "S_config": 4.958, "states": 5, "total": 74.440},
+    "hcp":    {"S_vib": 67.041, "S_config": 0.356, "states": 4, "total": 67.397},
+    "cubic":  {"S_vib": 66.542, "S_config": 0.500, "states": 5, "total": 67.042}
+  }
+}

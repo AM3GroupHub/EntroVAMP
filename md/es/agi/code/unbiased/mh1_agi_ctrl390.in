@@ -1,0 +1,63 @@
+# MACE-MH-1: AgI controlled trajectory at 390 K, NPT **tri**, for the 390 K CV.
+#
+# Why 390 K, why tri
+# ------------------
+# At 400 K MACE-MH-1 disorders beta's Ag sublattice (10/10 independent runs,
+# 90-500 ps, every barostat) while at 390 K an ideal ordered beta survived a
+# full 1 ns -- the potential's cation order-disorder transition sits between
+# the two. The GNN CV trained on 400 K data therefore learned "beta" as
+# "close-packed I + Ag over both sublattices", and biasing toward it cannot
+# reach ordered beta. These runs regenerate all three reference phases at
+# 390 K so the CV (the configurational-entropy machinery) and the enhanced
+# sampling can move there together. `tri` frees the cell shape: beta's c/a is
+# a real degree of freedom and the old `iso` control carried a +0.2 GPa
+# anisotropic residual.
+#
+# Protocol (mirrors mh1_agi_{alpha,cubic,hcp}.in except T, barostat, length)
+#   start:   the ideal built cell of each phase (0 K lattice parameters;
+#            beta = ordered wurtzite, Ag on one tetrahedral sublattice).
+#   NPT tri 1 bar, Nose-Hoover 0.1 ps, dt 1 fs, velocity create at T.
+#   NO separate equilibration stage: NPT relaxes volume and shape within the
+#   first ps and the dump starts at step 0 -- the npz builder discards the
+#   first 250 ps (skip_ps=250), as before, and dumping from t=0 is what makes
+#   the beta order/disorder history auditable frame by frame.
+#   dump every 10 steps (10 fs) -- the grid the CV builder expects.
+#   length: ${nsteps} steps. 2 ns total is the target; if the queue caps
+#   walltime below ~26 h, run 1 ns here and 1 ns via mh1_agi_ctrl390_cont.in
+#   from the restart this deck writes.
+#
+# Required -var: TK seed startfile nsteps    (no defaults, on purpose)
+
+log lmp.log
+
+units           metal
+atom_style      atomic
+atom_modify     map yes        # BEFORE read_data
+newton          on
+boundary        p p p
+read_data       ${startfile}
+
+variable        model getenv MH1_POTENTIAL_MATPES_R2SCAN
+pair_style      mliap unified ${model} no
+pair_coeff      * * Ag I
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+timestep        0.001
+thermo          1000
+thermo_style    custom step temp pe vol press lx ly lz xy xz yz
+
+velocity        all create ${TK} ${seed} mom yes rot yes dist gaussian
+fix             ens all npt temp ${TK} ${TK} 0.1 tri 1.0 1.0 1.0
+
+restart         100000 tmp1.restart tmp2.restart
+
+dump            traj all custom 10 traj.lammpstrj id type x y z vx vy vz
+dump_modify     traj sort id
+
+run             ${nsteps}
+
+write_restart   final.restart
+write_data      final.data
+print "DONE mh1_agi_ctrl390 TK=${TK} seed=${seed} start=${startfile} nsteps=${nsteps} pe=$(pe) temp=$(temp) press=$(press) vol=$(vol) lx=$(lx) ly=$(ly) lz=$(lz) xy=$(xy)"

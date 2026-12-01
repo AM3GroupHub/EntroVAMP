@@ -1,0 +1,80 @@
+# The census of the GNN-CV runs (analysis/census.py; analysis/one_run.py for one run of
+# your own): first conversion, the I-sublattice a-CNA class, the Ag order and the product
+# from the stacking sequence (analysis/stacking.py, analysis/products.py). Every threshold
+# is in ../system.yaml's es: block; `out` is relative to the experiment.
+system: ../system.yaml
+# each run is the md/ run <md_system>/<md_run_prefix><arm> (`python md/link_results.py es/agi`)
+md_system: es/agi
+md_run_prefix: gnn_
+out: expected/agi_es380.json
+census_acna_label: "older product definition (a-CNA fractions), secondary record"
+# the a-CNA framework and the g(r) cation, by atomic number
+framework_z: 53
+cation_z: 47
+# 44 runs x 201 samples of a-CNA on 256 I atoms; the runs are independent
+workers: 8
+# units.unit replaces analysis/census.py's UNITS entry: the manuscript prints no unit string
+units:
+  unit: >-
+    the h/c repeat unit of the stacking (repeat_unit_seen), rotation-only canonical as
+    the research records print it; unit_class: the same unit read in either direction
+    (the lowest rotation of the unit or of its reverse), the name the authors' gallery
+    code gives it; the manuscript prints no unit string
+conventions:
+  first_conversion: >-
+    first sample (every stride_ps = 5 ps of the dump, from its first frame) at which the
+    I-sublattice a-CNA bcc fraction is < 0.2 for every sample in [t, t + 20 ps), with at
+    least 3 samples in that window. At the very end of a run that admits a 3-sample
+    window, where the SI rule needs the sample and the next three; no run is affected
+    (the latest conversion is at 920 ps of 1000)
+  product_at_conversion: >-
+    classify(mean fcc, mean hcp, mean bcc) over [conv, conv + 50 ps); Ag ordered if the
+    mean Ag-Ag g(r) first peak > 3.5 A. "none" = never converted (the CSV's spelling).
+    This is the class from the I-sublattice common-neighbour (a-CNA) fractions -- the
+    older product definition; the paper's product is `products`, from the stacking
+    sequence (product)
+  product_at_end: "the same over the last 50 ps of the run (t >= t_end - 50), i.e. at 1 ns"
+  c_product: >-
+    per arm: the class from the I-sublattice common-neighbour (a-CNA) fractions at first
+    conversion (product_at_conversion) -- the older product definition, NOT the paper's
+    product, which is `products`, from the stacking sequence (product)
+  e_product: >-
+    per arm: the class from the I-sublattice common-neighbour (a-CNA) fractions over
+    the last 50 ps of the run (product_at_end) -- the older product definition, NOT the
+    paper's product, which is `products`, from the stacking sequence (product)
+  bias_kT: "max COLVAR metad.bias over time <= conv, divided by kT_eV = 0.03275"
+  stacking_window: >-
+    five frames at linspace(conv + 5, min(conv + 50, t_end - 1), 5) ps, each rounded to
+    the nearest dump frame (0.1 ps); a run that never converts is read at
+    linspace(t_end - 100, t_end - 1, 5) ps, and its product is "none" whatever it shows.
+    The authors' research code reads the same window. The SI states the same window
+    (the manuscript repository, read at 2233421, 2026-11-29: Supplemental_Material.tex,
+    Products paragraph: "read
+    from five frames between 5 and 50 ps after the first conversion"; tab:es_products
+    caption: "classified by the stacking of the iodine sublattice at the first
+    conversion"), and the table's GNN row is this window's classes on the 20 h_alpha
+    runs; the 24 path-CV runs are classed the same way and recorded, not printed. The
+    a-CNA class at the end of the run (e_product) also gives 18 / 1 / 1 on h_alpha, but
+    not the path-CV runs' classes (path alpha->beta at the end: sd 14, gamma 2, mixed 2,
+    alpha 1, beta 1), so it is not the products' reading
+  product: >-
+    per arm, from the stacking verdict of stacking_window and the first conversion
+    (analysis/products.py::product_class): "none" if the run never converts; else the
+    verdict's repeat_unit_seen (the most frequent unit whatever the call: ok-noisy,
+    disordered_3d and axis-not-close-packed keep it there, not in repeat_unit) is beta if
+    every letter is h, gamma if every letter is c, sd (stacking-disordered) otherwise; a
+    converted run with no unit is an error. The SI's rule (Supplemental_Material.tex,
+    Products paragraph: "classifies the run as beta if all layers are h, as gamma if all
+    are c, and as stacking-disordered otherwise")
+provenance: >-
+  the per-arm table of the paper's runs (first conversion, a-CNA classes, Ag order, stacking at first conversion) and the CV export record (q_ref, anchors)
+# the published record: only numbers the manuscript prints
+# (tests/es/test_es_agi_products.py keeps the list)
+published:
+  products_by_cv:
+    h_alpha: {sd: 18, beta: 1, gamma: 1, none: 0}
+  runs_by_cv: {h_alpha: 20}
+# scripts/compare_expected.py --published: counts of runs, held exactly
+tolerance:
+  "products_by_cv.*": 0
+  "runs_by_cv.*": 0

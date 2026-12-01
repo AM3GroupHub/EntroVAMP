@@ -1,0 +1,40 @@
+# Continuation of mh1_agi_ctrl390.in from its final.restart: second half of a
+# 2 ns run when the queue walltime cannot hold 2 ns in one job. Positions,
+# velocities, box and the thermostat/barostat state come from the restart;
+# pair style and fixes are re-declared because a restart does not carry them.
+# Dumps to traj_part2.lammpstrj (same 10 fs grid); analysis concatenates.
+#
+# Required -var: TK restartfile nsteps
+
+log lmp.log
+
+units           metal
+atom_style      atomic
+atom_modify     map yes
+newton          on
+boundary        p p p
+read_restart    ${restartfile}
+
+variable        model getenv MH1_POTENTIAL_MATPES_R2SCAN
+pair_style      mliap unified ${model} no
+pair_coeff      * * Ag I
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+timestep        0.001
+thermo          1000
+thermo_style    custom step temp pe vol press lx ly lz xy xz yz
+
+fix             ens all npt temp ${TK} ${TK} 0.1 tri 1.0 1.0 1.0
+
+restart         100000 tmp1.restart tmp2.restart
+
+dump            traj all custom 10 traj_part2.lammpstrj id type x y z vx vy vz
+dump_modify     traj sort id
+
+run             ${nsteps}
+
+write_restart   final2.restart
+write_data      final2.data
+print "DONE mh1_agi_ctrl390_cont TK=${TK} nsteps=${nsteps} pe=$(pe) temp=$(temp) press=$(press) vol=$(vol) lx=$(lx) ly=$(ly) lz=$(lz) xy=$(xy)"

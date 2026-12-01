@@ -1,0 +1,68 @@
+# md/agi/results: the three AgI 400 K NVT production trajectories (SI Table
+# tab:agi_entropy). Fields: docs/md.md, "Manifest fields". Checked against the files by
+# `python md/manifest.py --check agi`.
+#
+# Where each value was read (details and gaps: md/agi/README.md, docs/md.md "AgI 400 K"):
+#   n_atoms, columns (id type xu yu zu vx vy vz), first/last timestep 0/2000000:
+#     the dump headers, read 2026-11-14.
+#   type_map 1 = Ag, 2 = I: the decks (md/agi/code/*/*/in.lammps: masses 107.868 and
+#     126.904, `pair_coeff * * potential.pt Ag I`); experiments/entropy_agi/system.yaml
+#     (type_map {1: 47, 2: 53}). A header cannot tell (both phases are 1:1).
+#   timestep_fs 10, integration_timestep_fs 1, NVT, Nose-Hoover 0.1 ps, 2 ns: the NVT
+#     decks (`timestep 0.001`, `dump ... 10`, `fix nvt temp 400.0 400.0 0.1`,
+#     `run 2000000`); SI Table tab:md.
+#   n_frames 200001: timesteps 0..2000000 every 10 steps.
+#   potential: MACE-MH-1, matpes_r2scan head; hash: the sha256 of the archived TorchScript
+#     file as the campaign's record gives it (docs/md.md, "AgI 400 K", [R]); not
+#     re-measured here.
+#   produced_by: the campaign; files written May 2026 (the dumps' file dates);
+#     md/agi/code holds its inputs as contributed.
+contract: 2
+system: agi
+description: AgI at 400 K, NVT, MACE-MH-1 (matpes_r2scan head), 2 ns per phase.
+runs:
+  - name: alpha_400K
+    phase: alpha
+    files: [alpha-AgI-NVT-400K.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 10
+    integration_timestep_fs: 1
+    temperature_K: 400
+    ensemble: NVT, Nose-Hoover thermostat, damping 0.1 ps
+    n_frames: 200001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, float64 TorchScript", hash: "sha256:0b4b235f8a78d17631fc9067ed086e945ce954285b6d5a23666b75d2f10774d9"}
+    produced_by: "AgI 400 K NVT campaign, files written May 2026 (inputs: md/agi/code; whether they ran unedited is not recorded)"
+    notes: Superionic alpha-AgI (bcc I sublattice, mobile Ag).
+  - name: hcp_400K
+    phase: beta
+    files: [hcp-AgI-NVT-400K.dump]
+    format: lammps-dump-text
+    n_atoms: 432
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 10
+    integration_timestep_fs: 1
+    temperature_K: 400
+    ensemble: NVT, Nose-Hoover thermostat, damping 0.1 ps
+    n_frames: 200001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, float64 TorchScript", hash: "sha256:0b4b235f8a78d17631fc9067ed086e945ce954285b6d5a23666b75d2f10774d9"}
+    produced_by: "AgI 400 K NVT campaign, files written May 2026 (inputs: md/agi/code; whether they ran unedited is not recorded)"
+    notes: Hexagonal beta-AgI (the paper's beta). Triclinic box header (xy xz yz).
+  - name: cubic_400K
+    phase: gamma
+    files: [cubic-AgI-NVT-400K.dump]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 10
+    integration_timestep_fs: 1
+    temperature_K: 400
+    ensemble: NVT, Nose-Hoover thermostat, damping 0.1 ps
+    n_frames: 200001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, float64 TorchScript", hash: "sha256:0b4b235f8a78d17631fc9067ed086e945ce954285b6d5a23666b75d2f10774d9"}
+    produced_by: "AgI 400 K NVT campaign, files written May 2026 (inputs: md/agi/code; whether they ran unedited is not recorded)"
+    notes: Cubic gamma-AgI (the paper's gamma).

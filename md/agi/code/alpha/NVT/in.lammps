@@ -1,0 +1,30 @@
+# AgI | alpha | 400 K NVT
+# Link the exported MACE model as potential.pt in the run directory.
+# Retain the atom velocities supplied by the starting data file.
+
+units           metal
+boundary        p p p
+atom_style      atomic
+atom_modify     map yes
+newton          on
+
+neighbor        2.0 bin
+neigh_modify    every 10 delay 0 check no
+
+read_data       AgI-alpha.data
+mass            1 107.868
+mass            2 126.904
+
+pair_style      mace no_domain_decomposition
+pair_coeff      * * potential.pt Ag I
+
+# Nose-Hoover damping times are in ps. The selected cell is fixed.
+fix             nvt_run all nvt   temp 400.0 400.0 0.1
+timestep        0.001
+thermo_style    custom step pe ke etotal temp press vol
+thermo          10
+# Output unwrapped Cartesian positions (angstrom) and velocities (angstrom/ps) every 0.01 ps.
+dump            1 all custom 10 SUPERCELL.dump id type xu yu zu vx vy vz
+
+run             2000000
+write_data        final.data

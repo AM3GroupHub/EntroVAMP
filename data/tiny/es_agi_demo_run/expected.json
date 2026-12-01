@@ -1,0 +1,71 @@
+{
+  "run": "halpha_s2",
+  "chord": "h_alpha",
+  "folder": "es380_agi_halpha_s2",
+  "files": {
+    "dump": "traj.lammpstrj",
+    "colvar": "COLVAR",
+    "names_from": "run/07_md.sh's names (traj.lammpstrj, COLVAR); no launch.json"
+  },
+  "config": "census.yaml",
+  "dump": {
+    "whole_frames": 146,
+    "first_step": 0,
+    "last_whole_step": 145000,
+    "tail_bytes": 0,
+    "last_whole_t_ps": 145.0,
+    "torn_last_frame": false
+  },
+  "colvar_incomplete_last_line_bytes": 0,
+  "length_analysed_ps": 145.0,
+  "first_conversion_ps": 90.0,
+  "bias_kT_at_conversion": 80.5,
+  "window_complete": true,
+  "stacking_window": {
+    "times_ps": [
+      95.0,
+      106.25,
+      117.5,
+      128.75,
+      140.0
+    ],
+    "frames_read_ps": [
+      95.0,
+      106.0,
+      118.0,
+      129.0,
+      140.0
+    ]
+  },
+  "stacking": {
+    "call": "ok",
+    "unit": "c",
+    "unit_class": "c",
+    "ramsdell": "3C",
+    "h_fraction": 0.0,
+    "frames_agreeing": "5/5"
+  },
+  "stacking_mode_tied": false,
+  "product": "gamma",
+  "product_class": "gamma",
+  "statements": [],
+  "row": {
+    "chord": "h_alpha",
+    "conv_ps": 90.0,
+    "bias_kT": 80.5,
+    "c_bcc": 0.012,
+    "c_fcc": 0.841,
+    "c_hcp": 0.0,
+    "c_peak": 4.74,
+    "c_ag": "ordered",
+    "c_product": "gamma",
+    "e_bcc": 0.0,
+    "e_fcc": 0.906,
+    "e_hcp": 0.0,
+    "e_peak": 4.72,
+    "e_ag": "ordered",
+    "e_product": "gamma",
+    "t_end_ps": 145.0,
+    "n_samples": 30
+  }
+}

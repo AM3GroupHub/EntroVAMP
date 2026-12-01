@@ -1,0 +1,31 @@
+{
+  "artifact": "Table S6",
+  "label": "tab:es",
+  "encoders": ["gnn", "latent"],
+  "all_runs": {
+    "potential": {"value": "MACE-MH-1, MatPES r$^2$SCAN head", "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "atoms": {"value": 512, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "ensemble": {"value": "NPT", "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "pressure_bar": {"value": 1, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "cell": {"value": "flexible", "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "temperature_K": {"value": 380, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "timestep_fs": {"value": 1, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "biased_cv": {"value": "$h_\\alpha$", "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "gaussian_height_eV": {"value": 0.0327, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "deposition_interval_fs": {"value": 25, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "bias_factor": {"value": 100, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "floors": {
+      "alpha": {"value": 0.01, "source": "transcribed: Supplemental_Material.tex tab:es"},
+      "gamma": {"value": 0.003, "source": "transcribed: Supplemental_Material.tex tab:es"},
+      "beta": {"value": 0.0001, "source": "transcribed: Supplemental_Material.tex tab:es"}
+    }
+  },
+  "gnn": {
+    "gaussian_width": {"value": 0.008, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "runs": {"value": 20, "source": "recomputed: experiments/es_agi/expected/agi_es380.json runs_by_cv.h_alpha"}
+  },
+  "latent": {
+    "gaussian_width": {"value": 0.0067, "source": "transcribed: Supplemental_Material.tex tab:es"},
+    "runs": {"value": 32, "source": "recomputed: experiments/es_agi/expected/agi_es380_latent.json runs_by_cv.h_alpha"}
+  }
+}

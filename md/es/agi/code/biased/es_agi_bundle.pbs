@@ -1,0 +1,107 @@
+#!/bin/bash
+#PBS -N es-agi-bundle
+#PBS -l select=1:ngpus=4:ncpus=64:mem=440gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# (the source also had `#PBS -q` and `#PBS -P` lines: this cluster's queue and
+# accounting, removed -- add your own; env_notes.md lists them)
+#
+# PRODUCTION MD: up to FOUR AgI metadynamics arms at once, one per GPU: 10 ps unbiased
+# NPT-tri thermalization at 380 K from the equilibrated alpha frame, reset_timestep 0,
+# then 1 ns of well-tempered METAD (the arm's deck from run/04_deck.sh): the paper's batch
+# launcher, transcribed. The launch step is run/07_md.sh (one arm, no queue; the other
+# steps launch no MD). See env_notes.md for the LAMMPS build and environment.
+#
+# Everything the source hard-coded is an environment variable here:
+#   ARMS           1-4 tokens "<flavour>_s<seed>", flavour halpha / path_hcp / path_cubic
+#   ENTROVAMP_LMP  a LAMMPS with ML-IAP (mliap unified, Kokkos) + PLUMED + metatomic
+#   ENTROVAMP_DATA the data tree (potential, start frame, default CVs)
+#   RUNS_OUT       where es380_agi_<flavour>_s<seed>/ is created -- NEVER inside
+#                  $ENTROVAMP_DATA
+#   EXP            this experiment's directory (decks from run/04_deck.sh)
+#   CVDIR          optional: directory of cv_agi_mh1_{alpha,cubic,hcp}.pt; default
+#                  $ENTROVAMP_DATA/checkpoints/enhanced_sampling/cv/agi380
+#   TK             optional, default 380
+#   ENV_SETUP      optional: a script to source first (library paths, see env_notes.md)
+#
+#   qsub -v ARMS="path_hcp_s1 path_hcp_s2 path_hcp_s3 path_hcp_s4",ENTROVAMP_LMP=...,\
+#     ENTROVAMP_DATA=...,RUNS_OUT=...,EXP=... md/es/agi/code/biased/es_agi_bundle.pbs
+set -u
+[[ -n "${ENV_SETUP:-}" ]] && source "$ENV_SETUP"
+export OMP_NUM_THREADS=1
+DECK=${EXP:-}/../../md/es/agi/code/biased/es_agi.in
+TK=${TK:-380}
+STARTFILE=${ENTROVAMP_DATA:-}/enhanced_sampling/AgI_380K/unbiased/agi380_alpha_s1/final2.data
+MODEL=${ENTROVAMP_DATA:-}/potentials/mace_mh1/mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt
+CVDIR=${CVDIR:-${ENTROVAMP_DATA:-}/checkpoints/enhanced_sampling/cv/agi380}
+TAG=es380_agi
+ARMS=${ARMS:-}
+
+echo "=== es-agi-bundle on $(hostname), $(date) ==="
+echo "=== ARMS='$ARMS' TK=$TK CVDIR=$CVDIR ==="
+refuse=0
+for v in ARMS ENTROVAMP_LMP ENTROVAMP_DATA RUNS_OUT EXP; do
+  [[ -n "${!v:-}" ]] || { echo "REFUSE: $v not set" >&2; refuse=1; }
+done
+for f in "$DECK" "$STARTFILE" "$MODEL" "${ENTROVAMP_LMP:-}" \
+         "$CVDIR/cv_agi_mh1_alpha.pt" "$CVDIR/cv_agi_mh1_cubic.pt" "$CVDIR/cv_agi_mh1_hcp.pt"; do
+  [[ -f "$f" ]] || { echo "REFUSE: missing: $f" >&2; refuse=1; }
+done
+read -r -a TOKENS <<< "$ARMS"
+NTOK=${#TOKENS[@]}
+(( NTOK >= 1 && NTOK <= 4 )) || { echo "REFUSE: ARMS has $NTOK tokens, need 1-4 (one per GPU)" >&2; refuse=1; }
+
+ARMOF=(); SEEDOF=(); PLUMEDOF=(); RUNDIROF=()
+for tok in "${TOKENS[@]}"; do
+  if [[ "$tok" =~ ^(halpha|path_hcp|path_cubic)_s([0-9]+)$ ]]; then
+    arm=${BASH_REMATCH[1]}; seed=${BASH_REMATCH[2]}
+  else
+    echo "REFUSE: token '$tok' not <halpha|path_hcp|path_cubic>_s<seed>" >&2; refuse=1; continue
+  fi
+  plsrc=${EXP:-}/_deck/plumed_agi_mh1_${arm}_380.dat
+  [[ -f "$plsrc" ]] || { echo "REFUSE: plumed file missing: $plsrc (run run/04_deck.sh)" >&2; refuse=1; }
+  rundir=${RUNS_OUT:-}/${TAG}_${arm}_s${seed}
+  [[ -d "$rundir" && -n "$(ls -A "$rundir" 2>/dev/null)" ]] && { echo "REFUSE: outdir populated: $rundir" >&2; refuse=1; }
+  ARMOF+=("$arm"); SEEDOF+=("$seed"); PLUMEDOF+=("$plsrc"); RUNDIROF+=("$rundir")
+done
+# two tokens racing on one outdir would corrupt each other's staged files
+if [[ "$refuse" == 0 ]]; then
+  nuniq=$(printf '%s\n' "${RUNDIROF[@]}" | sort -u | wc -l)
+  [[ "${#RUNDIROF[@]}" == "$nuniq" ]] || { echo "REFUSE: ARMS has duplicate tokens" >&2; refuse=1; }
+fi
+[[ "$refuse" == 1 ]] && { echo "=== REFUSING ===" >&2; exit 1; }
+
+for i in "${!ARMOF[@]}"; do
+  arm=${ARMOF[$i]}; seed=${SEEDOF[$i]}; plsrc=${PLUMEDOF[$i]}; rundir=${RUNDIROF[$i]}
+  plname=$(basename "$plsrc")
+  mkdir -p "$rundir"
+  cp "$plsrc" "$rundir/$plname"
+  cp "$CVDIR/cv_agi_mh1_alpha.pt" "$CVDIR/cv_agi_mh1_cubic.pt" "$CVDIR/cv_agi_mh1_hcp.pt" "$rundir/"
+  # 60 s stagger between launches: insurance against a first-touch race on the
+  # per-user cuequivariance JIT cache (the source's note: precautionary)
+  (( i > 0 )) && { echo "  staggering GPU$i launch by 60s ..."; sleep 60; }
+  echo "  launching GPU$i: arm=$arm seed=$seed plumedfile=$plname -> $rundir"
+  (
+    cd "$rundir"
+    # single process per GPU, no mpirun: the LAMMPS build is BUILD_MPI=OFF
+    CUDA_VISIBLE_DEVICES=$i "$ENTROVAMP_LMP" -k on g 1 -sf kk -pk kokkos newton on neigh half \
+      -in "$DECK" -var seed "$seed" -var plumedfile "$plname" -var TK "$TK" \
+      -var startfile "$STARTFILE" -var model "$MODEL" > "${arm}_s${seed}.out" 2>&1
+    echo $? > "${arm}_s${seed}.rc"
+  ) &
+done
+wait
+
+nok=0
+for i in "${!ARMOF[@]}"; do
+  rc="${RUNDIROF[$i]}/${ARMOF[$i]}_s${SEEDOF[$i]}.rc"
+  if [[ -f "$rc" && "$(cat "$rc")" == "0" ]]; then
+    echo "COMPLETED ${ARMOF[$i]}_s${SEEDOF[$i]}"; nok=$((nok+1))
+  else
+    echo "INCOMPLETE ${ARMOF[$i]}_s${SEEDOF[$i]} (rc=$(cat "$rc" 2>/dev/null || echo none))"
+  fi
+done
+echo "=== es-agi-bundle DONE: $nok/${#ARMOF[@]} arms COMPLETED, $(date) ==="
+# a non-zero arm exit (walltime, SIGFPE) is an outcome to triage at harvest,
+# not a script failure: exit 0
+exit 0

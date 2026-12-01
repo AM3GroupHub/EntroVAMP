@@ -1,0 +1,59 @@
+#!/bin/bash
+#PBS -N mh1-agi-ctrl390
+#PBS -q ai
+#PBS -P <your-project-id>
+#PBS -l select=1:ngpus=4:ncpus=64:mem=440gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# AgI 390 K NPT-tri controlled trajectories: FOUR runs in ONE 4-GPU job (one
+# lmp per GPU). Never submit 1-GPU jobs -- standing rule.
+#
+# Deck + rationale: mh1_agi_ctrl390.in. These are the
+# reference-phase trajectories for the 390 K GNN CV; the 2 ns target is
+# split 1 ns here + 1 ns via pbs_mh1_agi_ctrl390_cont.pbs (afterok on this
+# job) because 2 ns at ~22 steps/s is ~25 h.
+#
+# TK (env, default 390) sets the temperature AND the run-dir prefix agi<TK>_.
+# ARMS: 1-4 tokens "<alpha|cubic|hcp>_s<n>". Start cell is the phase's ideal
+# built cell; seed = 79000 + 100*phase_index + n. Run dir: agi390_<phase>_s<n>.
+#   qsub -v ARMS="alpha_s1 cubic_s1 hcp_s1 hcp_s2" pbs_mh1_agi_ctrl390.pbs
+set -u
+source "${ENV_SETUP:?set ENV_SETUP: a script exporting MH1LMP, MH1_RUNS, MH1_POTENTIAL_MATPES_R2SCAN and the engine environment (README.md)}"
+export OMP_NUM_THREADS=1
+REPO=${REPO:?set REPO: a folder holding stage1_mace_es/runs/ with the decks (README.md)}
+DECK=$REPO/stage1_mace_es/runs/mh1_agi_ctrl390.in
+CELLS=${CELLS:?set CELLS: the folder of the starting cells, cells/ beside this script (README.md)}
+ARMS=${ARMS:-}; TK=${TK:-390}; NSTEPS=${NSTEPS:-1000000}
+
+echo "=== mh1-agi-ctrl390 on $(hostname), $(date) ==="; echo "=== jobid=${PBS_JOBID:-<none>} ARMS='$ARMS' NSTEPS=$NSTEPS ==="
+[[ -n "$ARMS" ]] || { echo "REFUSE: ARMS not set" >&2; exit 1; }
+read -r -a TOKENS <<< "$ARMS"; NTOK=${#TOKENS[@]}
+(( NTOK >= 1 && NTOK <= 4 )) || { echo "REFUSE: need 1-4 tokens" >&2; exit 1; }
+refuse=0
+[[ -f "$DECK" ]] || { echo "REFUSE: deck missing: $DECK" >&2; refuse=1; }
+[[ -f "$MH1LMP" ]] || { echo "REFUSE: MH1LMP missing" >&2; refuse=1; }
+PH=(); SD=(); ST=(); RD=()
+for tok in "${TOKENS[@]}"; do
+  if [[ "$tok" =~ ^(alpha|cubic|hcp)_s([0-9]+)$ ]]; then ph=${BASH_REMATCH[1]}; n=${BASH_REMATCH[2]}; else echo "REFUSE: bad token '$tok'" >&2; refuse=1; continue; fi
+  case "$ph" in alpha) start=$CELLS/agi_st2_alpha512_built.data; pi=0;; cubic) start=$CELLS/agi_st2_cubic512_built.data; pi=1;; hcp) start=$CELLS/agi_st2_hcp432_built.data; pi=2;; esac
+  [[ -f "$start" ]] || { echo "REFUSE: start cell missing: $start" >&2; refuse=1; }
+  rundir=$MH1_RUNS/agi${TK}_${ph}_s${n}
+  [[ -d "$rundir" && -n "$(ls -A "$rundir" 2>/dev/null)" ]] && { echo "REFUSE: outdir populated: $rundir" >&2; refuse=1; }
+  PH+=("$ph"); SD+=("$((79000 + 100*pi + n))"); ST+=("$start"); RD+=("$rundir")
+done
+if [[ "$refuse" == 0 ]]; then n1=${#RD[@]}; n2=$(printf '%s\n' "${RD[@]}" | sort -u | wc -l); [[ "$n1" == "$n2" ]] || { echo "REFUSE: duplicate tokens" >&2; refuse=1; }; fi
+[[ "$refuse" == 1 ]] && { echo "=== REFUSING ===" >&2; exit 1; }
+echo "all refuse-checks clear -> ${#PH[@]} run(s):"
+for i in "${!PH[@]}"; do echo "  GPU$i -> ${PH[$i]} seed=${SD[$i]} start=$(basename ${ST[$i]}) outdir=${RD[$i]}"; done
+for i in "${!PH[@]}"; do
+  ph=${PH[$i]}; seed=${SD[$i]}; start=${ST[$i]}; rundir=${RD[$i]}; mkdir -p "$rundir"
+  (( i > 0 )) && { echo "  staggering GPU$i by 60s ..."; sleep 60; }
+  echo "  launching GPU$i: $ph seed=$seed -> $rundir/run.out"
+  ( cd "$rundir"; CUDA_VISIBLE_DEVICES=$i $MH1LMP -k on g 1 -sf kk -pk kokkos newton on neigh half \
+      -in "$DECK" -var TK "$TK" -var seed "$seed" -var startfile "$start" -var nsteps "$NSTEPS" > run.out 2>&1; echo $? > run.rc ) &
+done
+wait
+echo "=== status $(date) ==="; nok=0; nbad=0
+for i in "${!PH[@]}"; do rc="${RD[$i]}/run.rc"; if [[ -f "$rc" && "$(cat "$rc")" == "0" ]]; then echo "COMPLETED ${PH[$i]}_s$((SD[i]%100))"; nok=$((nok+1)); else echo "INCOMPLETE ${PH[$i]} (rc=$(cat "$rc" 2>/dev/null || echo none))"; nbad=$((nbad+1)); fi; done
+echo "=== mh1-agi-ctrl390 DONE: $nok/${#PH[@]} COMPLETED, $nbad INCOMPLETE, $(date) ==="
+exit 0

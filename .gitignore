@@ -1,0 +1,58 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data_roots.yaml
+# local tool state (tests/test_package_invariants.py): every hidden file or folder at the
+# top but this file. No trailing slash, here and on every folder below that a machine may
+# make a symlink: git applies a pattern ending in "/" to a real folder only, so a symlink
+# of that name would show as untracked.
+/.*
+!/.gitignore
+!/.gitattributes
+!/.github/
+# Machine-local test inputs (tests/test_package_invariants.py): the private names the
+# guard forbids. Never committed: they name this machine's paths and people.
+tests/machine_paths.yaml
+tests/private_names.txt
+# A local convenience symlink into a data tree. Never committed: a symlink's
+# target is an absolute path, which breaks on every other machine.
+data/canonical
+# Run folders linked or trained inside the repository, checkpoints/<system>/<run>/
+# (scripts/link_run.py, entrovamp.runs, the shipped train configs): their checkpoints
+# are symlinks into another tree, or multi-GB. Everything there but the README is
+# ignored, a <system> folder that is itself a symlink included.
+checkpoints/*
+!checkpoints/README.md
+# Per-chunk trajectory caches (.npz) the Li3PS4 grid reads its geometry from,
+# md/<system>/cache/<md run>/ (<system> one or two deep, md/es/agi): caches parsed from md/ dumps.
+# Multi-GB. No trailing slash: a cache folder that is itself a symlink is ignored too.
+md/*/cache
+md/*/*/cache
+figures/out
+experiments/*/data
+*.egg-info/
+experiments/*/_traj
+# run/04_diagnose.sh's output: "are these states usable?", per run, per machine. Not
+# committed -- no figure reads it and it describes the checkpoint you happen to have,
+# unlike figures/*/figdata/, which is the paper's own numbers.
+experiments/*/diagnose
+# Per-experiment scratch that run/ scripts write beside their configs (_export/,
+# _deck/, _check/, _data/, _retrain/...): outputs of a run on one machine, never inputs.
+experiments/*/_*
+# md/<system>/results/ (<system> one or two deep): symlinks into wherever the trajectories really live, made by
+# md/link_results.py from the machine-local md/results_map.yaml. A link's target is an
+# absolute path valid on one machine only, so the links and the map stay out; the
+# manifest (paths relative to results/) is what is committed.
+md/results_map.yaml
+# machine-local notes of MD source paths: never committed
+md/local_pointers.md
+md/*/results/*
+!md/*/results/manifest.yaml
+!md/*/results/.gitkeep
+# the same one level down: md/es/<system>/results/
+md/*/*/results/*
+!md/*/*/results/manifest.yaml
+!md/*/*/results/.gitkeep
+# the default prefixes of env/setup_env.sh and env/build_plumed.sh
+/.venv-entrovamp
+/.venv-entrovamp_plumed_build

@@ -1,0 +1,76 @@
+{
+  "_artifact": "the AgI entropy table (tab:agi_entropy): the entropies of AgI at 400 K",
+  "_source": "S_vib and the EntroVAMP S_config: experiments/entropy_agi/ on the authors' 400 K runs; the neighbor-count S_config: the authors' implementation of the published method, not recomputed here",
+  "units": "J/(K mol of atoms)",
+  "rows": [
+    "alpha",
+    "hcp",
+    "cubic",
+    "hcp_to_alpha",
+    "cubic_to_alpha"
+  ],
+  "blocks": {
+    "entrovamp": {
+      "alpha": {
+        "S_vib": 69.48185383280376,
+        "S_config": 4.957777395690446,
+        "total": 74.4396312284942
+      },
+      "hcp": {
+        "S_vib": 67.040919498933,
+        "S_config": 0.35605951509550854,
+        "total": 67.3969790140285
+      },
+      "cubic": {
+        "S_vib": 66.54188875231559,
+        "S_config": 0.5000476953996821,
+        "total": 67.04193644771527
+      },
+      "hcp_to_alpha": {
+        "S_vib": 2.4409343338707714,
+        "S_config": 4.601717880594937,
+        "total": 7.042652214465709,
+        "experiment": 7.4,
+        "experiment_uncertainty": 0.5
+      },
+      "cubic_to_alpha": {
+        "S_vib": 2.9399650804881787,
+        "S_config": 4.457729700290764,
+        "total": 7.397694780778942,
+        "experiment": 7.4,
+        "experiment_uncertainty": 0.5
+      }
+    },
+    "neighbor_count": {
+      "alpha": {
+        "S_vib": 69.48185383280376,
+        "S_config": 3.2575576290557717,
+        "total": 72.73941146185953
+      },
+      "hcp": {
+        "S_vib": 67.040919498933,
+        "S_config": 2.7375843589981645,
+        "total": 69.77850385793116
+      },
+      "cubic": {
+        "S_vib": 66.54188875231559,
+        "S_config": 1.6221121086382282,
+        "total": 68.16400086095382
+      },
+      "hcp_to_alpha": {
+        "S_vib": 2.4409343338707714,
+        "S_config": 0.5199732700576072,
+        "total": 2.9609076039283786,
+        "experiment": 7.4,
+        "experiment_uncertainty": 0.5
+      },
+      "cubic_to_alpha": {
+        "S_vib": 2.9399650804881787,
+        "S_config": 1.6354455204175435,
+        "total": 4.575410600905722,
+        "experiment": 7.4,
+        "experiment_uncertainty": 0.5
+      }
+    }
+  }
+}

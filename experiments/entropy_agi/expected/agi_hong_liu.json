@@ -1,0 +1,55 @@
+{
+  "_source": "the manuscript: the neighbor-count values of Table S8 (tab:agi_entropy), 'Hong--Liu, 300 fs window', and the n = 0-kept values of its section on the AgI entropies; the full-precision values are the authors' implementation of the published method, not part of this repository",
+  "units": "J/(K mol of atoms)",
+  "R_GAS": 8.314,
+  "recipe": {
+    "md_runs": {
+      "alpha": "agi/alpha_400K",
+      "hcp": "agi/hcp_400K",
+      "cubic": "agi/cubic_400K"
+    },
+    "elements": [
+      "Ag",
+      "I"
+    ],
+    "window_fs": 300,
+    "window_frames": 30,
+    "skip_frames": 60000,
+    "n_max": null,
+    "n_blocks": 4666,
+    "compound": "1/2 S(Ag-Ag) + 1/2 S(I-I), atomic fractions"
+  },
+  "rule_sensitivity_bound": 0.2,
+  "phases": {
+    "alpha": {
+      "paper_label": "alpha",
+      "S_config": 3.258,
+      "S_config_full": 3.2575576290557717,
+      "S_config_research": 3.2575576290557717,
+      "S_config_with_zero": 3.56,
+      "S_config_with_zero_full": 3.5636232107944297,
+      "S_config_rule_research": 3.0761319275386563,
+      "S_config_rule_full": 3.0761319275386563
+    },
+    "hcp": {
+      "paper_label": "beta",
+      "S_config": 2.738,
+      "S_config_full": 2.7375843589981645,
+      "S_config_research": 2.7375843589981645,
+      "S_config_with_zero": 2.89,
+      "S_config_with_zero_full": 2.8852593450583948,
+      "S_config_rule_research": 2.5894792350040325,
+      "S_config_rule_full": 2.5894792350040325
+    },
+    "cubic": {
+      "paper_label": "gamma",
+      "S_config": 1.622,
+      "S_config_full": 1.6221121086382282,
+      "S_config_research": 1.6221121086382282,
+      "S_config_with_zero": 1.52,
+      "S_config_with_zero_full": 1.515421642156929,
+      "S_config_rule_research": 1.5457152909944236,
+      "S_config_rule_full": 1.5457152909944236
+    }
+  }
+}

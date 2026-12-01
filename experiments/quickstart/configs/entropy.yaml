@@ -1,0 +1,7 @@
+# S_config from the encode cache: S_pool >= S_atom >= S_loc. m and the windows come from
+# ../system.yaml's phase `hcp`.
+run_dir: null                    # 03_entropy.sh passes the run folder's encode cache
+traj_file: .cache_traj.npz       # the positions the trajectory loader cached under the data root
+element: Ag                      # K_I = 1, so iodine contributes 0
+phase: hcp
+# no `out`: the report goes to the run folder's entropy/entropy_Ag.json, which step 4 reuses

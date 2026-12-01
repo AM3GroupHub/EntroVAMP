@@ -1,0 +1,31 @@
+{
+  "_what": "Structural expectations of run/run_all.sh on the bundled 182-frame slice: which files exist, which keys they carry, that every number is finite, and the orderings the method guarantees. NO physical value is pinned: 1.8 ps cannot give one. The run folder is _work/run (a link to _work/checkpoints/agi/<run>/). Checked by run/06_check.sh (run/check_expected.py) and tests/test_experiment_quickstart.py.",
+  "files": [
+    "_work/best_checkpoint.txt",
+    "_work/run/training_config.yaml",
+    "_work/run/train.log",
+    "_work/run/entropy/entropy_Ag.json",
+    "_work/run/diagnose/diagnosis.json",
+    "_work/run/diagnose/diagnosis.log",
+    "_work/svib_hcp.json"
+  ],
+  "encode_cache_glob": "_work/run/encode_cache/encode_*.npz",
+  "keys": {
+    "_work/run/entropy/entropy_Ag.json": ["S_pool", "S_atom", "S_loc", "S_config", "estimator", "element", "K", "m", "units"],
+    "_work/run/diagnose/diagnosis.json": ["usable", "gate", "states", "sieve", "confidence", "lag_scan", "entropy", "checkpoint"],
+    "_work/svib_hcp.json": ["classical", "quantum", "zpe", "kind", "quadrature", "settings", "masses", "dos_modes", "n_frames_used", "dE_eV"]
+  },
+  "finite": {
+    "_work/run/entropy/entropy_Ag.json": ["S_pool", "S_atom", "S_config"],
+    "_work/svib_hcp.json": ["classical.S_J_per_mol_K_of_dos", "quantum.S_J_per_mol_K_of_dos", "classical.F_J_per_mol_of_dos", "quantum.F_J_per_mol_of_dos", "classical.U_J_per_mol_of_dos", "quantum.U_J_per_mol_of_dos", "zpe.ZPE_J_per_mol_of_dos"]
+  },
+  "orderings": [
+    ["_work/run/entropy/entropy_Ag.json", "S_pool", ">=", "S_atom"],
+    ["_work/svib_hcp.json", "quantum.S_J_per_mol_K_of_dos", ">", "classical.S_J_per_mol_K_of_dos"]
+  ],
+  "equal": [
+    ["_work/svib_hcp.json", "dos_modes", 3.0],
+    ["_work/svib_hcp.json", "n_frames_used", 182],
+    ["_work/run/diagnose/diagnosis.json", "entropy.status", "reused"]
+  ]
+}

@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -N mh1-agi-ctrl390c
+#PBS -q ai
+#PBS -P <your-project-id>
+#PBS -l select=1:ngpus=4:ncpus=64:mem=440gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# Second nanosecond of the 390 K controlled runs, from each run dir's
+# final.restart (mh1_agi_ctrl390_cont.in). Submit with -W depend=afterok:<first job>.
+#   qsub -W depend=afterok:<ID> -v ARMS="alpha_s1 cubic_s1 hcp_s1 hcp_s2" pbs_mh1_agi_ctrl390_cont.pbs
+set -u
+source "${ENV_SETUP:?set ENV_SETUP: a script exporting MH1LMP, MH1_RUNS, MH1_POTENTIAL_MATPES_R2SCAN and the engine environment (README.md)}"
+export OMP_NUM_THREADS=1
+REPO=${REPO:?set REPO: a folder holding stage1_mace_es/runs/ with the decks (README.md)}
+DECK=$REPO/stage1_mace_es/runs/mh1_agi_ctrl390_cont.in
+ARMS=${ARMS:-}; TK=${TK:-390}; NSTEPS=${NSTEPS:-1000000}
+echo "=== mh1-agi-ctrl390c on $(hostname), $(date) ==="; echo "=== jobid=${PBS_JOBID:-<none>} ARMS='$ARMS' NSTEPS=$NSTEPS ==="
+[[ -n "$ARMS" ]] || { echo "REFUSE: ARMS not set" >&2; exit 1; }
+read -r -a TOKENS <<< "$ARMS"; NTOK=${#TOKENS[@]}
+(( NTOK >= 1 && NTOK <= 4 )) || { echo "REFUSE: need 1-4 tokens" >&2; exit 1; }
+refuse=0; [[ -f "$DECK" ]] || { echo "REFUSE: deck missing" >&2; refuse=1; }; [[ -f "$MH1LMP" ]] || { echo "REFUSE: MH1LMP missing" >&2; refuse=1; }
+PH=(); RD=()
+for tok in "${TOKENS[@]}"; do
+  [[ "$tok" =~ ^(alpha|cubic|hcp)_s([0-9]+)$ ]] || { echo "REFUSE: bad token '$tok'" >&2; refuse=1; continue; }
+  rundir=$MH1_RUNS/agi${TK}_${tok}
+  [[ -f "$rundir/final.restart" ]] || { echo "REFUSE: no final.restart in $rundir (first job not finished?)" >&2; refuse=1; }
+  [[ -e "$rundir/traj_part2.lammpstrj" ]] && { echo "REFUSE: traj_part2 already exists in $rundir" >&2; refuse=1; }
+  PH+=("$tok"); RD+=("$rundir")
+done
+[[ "$refuse" == 1 ]] && { echo "=== REFUSING ===" >&2; exit 1; }
+for i in "${!PH[@]}"; do
+  rundir=${RD[$i]}; (( i > 0 )) && sleep 60
+  echo "  launching GPU$i: ${PH[$i]} continuation -> $rundir/run2.out"
+  ( cd "$rundir"; CUDA_VISIBLE_DEVICES=$i $MH1LMP -k on g 1 -sf kk -pk kokkos newton on neigh half \
+      -in "$DECK" -var TK "$TK" -var restartfile final.restart -var nsteps "$NSTEPS" > run2.out 2>&1; echo $? > run2.rc ) &
+done
+wait
+echo "=== status $(date) ==="; for i in "${!PH[@]}"; do rc="${RD[$i]}/run2.rc"; [[ -f "$rc" && "$(cat "$rc")" == "0" ]] && echo "COMPLETED ${PH[$i]}" || echo "INCOMPLETE ${PH[$i]}"; done
+exit 0

@@ -1,0 +1,26 @@
+# The quickstart's system: the bundled 182-frame slice of an hcp-AgI NVT run at 400 K
+# (data/tiny/README.md). Not a scientific input (1.8 ps): it lets every step run, and is
+# the template whose lines docs/experiments/quickstart.md lists for your own
+# trajectory.
+name: AgI-tiny
+# paths the configs read are relative to the data root (_work/data, run/env.sh)
+data_root: .
+timestep_fs: 10                  # fs between SAVED frames (MD timestep x dump interval)
+# LAMMPS type -> atomic number; type 1 is silver (data/tiny/README.md)
+type_map: {1: 47, 2: 53}
+contiguous: false
+max_frames: null
+# decision window of the sieve: the frames training saw (0.6 + 0.1 of 182, configs/train.yaml)
+sieve_frames: 127
+# report window: drop the leading 30%
+start_frac: 0.3
+# the S_vib headline of configs/svib_hcp.yaml
+svib_kind: classical
+svib_quadrature: exact
+phases:
+  hcp:
+    files: [traj.dump]           # run/env.sh's INPUT_DUMP, linked under this name
+    temperature_K: 400
+    # crystallographic first shell, counted among atoms of the SAME element (12 Ag around
+    # each Ag): S_loc conditions on the m nearest same-element neighbours, m = 12
+    first_shell_cn: {Ag: 12}

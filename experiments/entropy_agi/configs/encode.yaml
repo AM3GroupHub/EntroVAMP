@@ -1,0 +1,7 @@
+# Encode a model trained on your own trajectories (run/02_encode.sh): state probabilities per
+# atom and frame, into its run folder's encode_cache/ (no out_dir; checkpoints/README.md, "From
+# a retrained model to an entropy"). The step passes the checkpoint run/02_train.sh recorded,
+# the train config's data block (the frames the model was trained on) and the device.
+checkpoint: null
+data: null
+device: cpu

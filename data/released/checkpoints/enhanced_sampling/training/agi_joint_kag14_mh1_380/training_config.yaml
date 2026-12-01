@@ -1,0 +1,41 @@
+run_name: agi_joint_kag14_mh1_380
+data:
+  npz_path: <path removed>/agi_joint_mh1_380.npz
+  lag: 30
+  batch_size: 16
+  num_workers: 2
+  val_frac: 0.1
+  test_frac: 0.1
+model:
+  num_states_per_element:
+    Ag: 14
+  encoder: get
+  use_pbc: true
+  head_hidden_dim: null
+  dim: 64
+  num_heads: 16
+  n_layers: 4
+  num_rbf: 32
+  max_radius: 5.0
+loss:
+  vamp2_eps: 1.0e-06
+train:
+  state_partition:
+  - 5
+  - 5
+  - 4
+  lambda_ce: 1.0
+  ce_element: Ag
+  lr: 0.001
+  max_epochs: 40
+  seed: 42
+  weight_decay: 0.0
+  lr_warmup_epochs: 3
+  anneal_epochs: 37
+  eta_min: 1.0e-06
+  gradient_clip_val: 1.0
+  precision: 32
+  check_val_every_n_epoch: 1
+  early_stop_patience: 10
+  limit_train_batches: null
+  limit_val_batches: null

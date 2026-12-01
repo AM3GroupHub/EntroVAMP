@@ -1,0 +1,1954 @@
+# md/es/agi/results: the AgI enhanced-sampling MD of the paper, 380 K. Contract 2
+# (docs/md.md, "Manifest fields").
+#   * <phase>_380K_npt: the three unbiased 380 K NPT runs the enhanced-sampling joint
+#     CV was trained on; alpha_380K_npt carries the start configuration (start_data)
+#     of every biased run;
+#   * gnn_<family>_s<N> (44) and latent_<family>_s<N> (48): the 1 ns metadynamics
+#     runs at 380 K with the graph-network CV and with the MACE-latent CV, each with
+#     its companion files (colvar, hills, deck, cv_models for the GNN CV, log).
+# Generated from the run folders; each run's notes say where its values were read.
+# Checked against the files by `python md/manifest.py --check es/agi`.
+contract: 2
+system: es/agi
+description: AgI with MACE-MH-1 (matpes_r2scan head) -- 380 K NPT training runs and 92 metadynamics runs of the enhanced sampling.
+runs:
+  - name: alpha_380K_npt
+    phase: alpha
+    files: [es/unbiased/agi380_alpha_s1/traj_full.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 10
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps"
+    pressure_bar: 1.0
+    n_frames: 110001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, control runs (research repository), written 2026-09"
+    t_eq_ps: 249.99
+    n_frames_used: 85001
+    notes: "Training run of the 380 K joint CV. Two jobs of the research repository's stage1_mace_es/runs/mh1_agi_ctrl390.in (TK 380, from the ideal built cell, velocity seed 79001) and mh1_agi_ctrl390_cont.in (600000 steps from the restart at step 500000). The first job's traj.lammpstrj runs to step 514690 and ends in a torn frame, so it overlaps traj_part2.lammpstrj (from step 500000); the file here is the campaign's concatenation traj_full.lammpstrj (stage1_mace_es/analysis/concat_lammps_dumps.py): steps 0 to 1100000 every 10, each once. t_eq_ps 249.99 is the time of the last equilibration frame on the 10 fs grid: the first frame used is at 250.00 ps, as in the paper's 250 ps cut, and the 85001 frames used (those of the joint CV's npz) are 250.00 to 1100.00 ps inclusive. start_data: the configuration at step 1100000 (write_data at the end of the continuation), the start of all 92 biased runs."
+    companions:
+      start_data: es/unbiased/agi380_alpha_s1/final2.data
+  - name: cubic_380K_npt
+    phase: gamma
+    files: [es/unbiased/agi380_cubic_s1/traj_full.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 10
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps"
+    pressure_bar: 1.0
+    n_frames: 110001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, control runs (research repository), written 2026-09"
+    t_eq_ps: 249.99
+    n_frames_used: 85001
+    notes: "Training run of the 380 K joint CV. Two jobs of the research repository's stage1_mace_es/runs/mh1_agi_ctrl390.in (TK 380, from the ideal built cell, velocity seed 79101) and mh1_agi_ctrl390_cont.in (600000 steps from the restart at step 500000). The first job's traj.lammpstrj runs to step 512640 and ends in a torn frame, so it overlaps traj_part2.lammpstrj (from step 500000); the file here is the campaign's concatenation traj_full.lammpstrj (stage1_mace_es/analysis/concat_lammps_dumps.py): steps 0 to 1100000 every 10, each once. t_eq_ps 249.99 is the time of the last equilibration frame on the 10 fs grid: the first frame used is at 250.00 ps, as in the paper's 250 ps cut, and the 85001 frames used (those of the joint CV's npz) are 250.00 to 1100.00 ps inclusive."
+  - name: hcp_380K_npt
+    phase: beta
+    files: [es/unbiased/agi380_hcp_s1/traj_full.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 432
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 10
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps"
+    pressure_bar: 1.0
+    n_frames: 110001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, control runs (research repository), written 2026-09"
+    t_eq_ps: 249.99
+    n_frames_used: 85001
+    notes: "Training run of the 380 K joint CV. Two jobs of the research repository's stage1_mace_es/runs/mh1_agi_ctrl390.in (TK 380, from the ideal built cell, velocity seed 79201) and mh1_agi_ctrl390_cont.in (600000 steps from the restart at step 500000). The first job's traj.lammpstrj runs to step 515880 and ends in a torn frame, so it overlaps traj_part2.lammpstrj (from step 500000); the file here is the campaign's concatenation traj_full.lammpstrj (stage1_mace_es/analysis/concat_lammps_dumps.py): steps 0 to 1100000 every 10, each once. t_eq_ps 249.99 is the time of the last equilibration frame on the 10 fs grid: the first frame used is at 250.00 ps, as in the paper's 250 ps cut, and the 85001 frames used (those of the joint CV's npz) are 250.00 to 1100.00 ps inclusive."
+  - name: gnn_halpha_s1
+    files: [es/gnn/es380_agi_halpha_s1/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 1: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95001) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s1/COLVAR
+      hills: es/gnn/es380_agi_halpha_s1/HILLS
+      deck: es/gnn/es380_agi_halpha_s1/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s1/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s1/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s1/lmp.log
+  - name: gnn_halpha_s2
+    files: [es/gnn/es380_agi_halpha_s2/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 2: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95002) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s2/COLVAR
+      hills: es/gnn/es380_agi_halpha_s2/HILLS
+      deck: es/gnn/es380_agi_halpha_s2/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s2/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s2/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s2/lmp.log
+  - name: gnn_halpha_s3
+    files: [es/gnn/es380_agi_halpha_s3/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 3: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95003) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s3/COLVAR
+      hills: es/gnn/es380_agi_halpha_s3/HILLS
+      deck: es/gnn/es380_agi_halpha_s3/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s3/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s3/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s3/lmp.log
+  - name: gnn_halpha_s4
+    files: [es/gnn/es380_agi_halpha_s4/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 4: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95004) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s4/COLVAR
+      hills: es/gnn/es380_agi_halpha_s4/HILLS
+      deck: es/gnn/es380_agi_halpha_s4/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s4/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s4/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s4/lmp.log
+  - name: gnn_halpha_s5
+    files: [es/gnn/es380_agi_halpha_s5/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 5: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95005) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s5/COLVAR
+      hills: es/gnn/es380_agi_halpha_s5/HILLS
+      deck: es/gnn/es380_agi_halpha_s5/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s5/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s5/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s5/lmp.log
+  - name: gnn_halpha_s6
+    files: [es/gnn/es380_agi_halpha_s6/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 6: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95006) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s6/COLVAR
+      hills: es/gnn/es380_agi_halpha_s6/HILLS
+      deck: es/gnn/es380_agi_halpha_s6/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s6/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s6/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s6/lmp.log
+  - name: gnn_halpha_s7
+    files: [es/gnn/es380_agi_halpha_s7/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 7: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95007) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s7/COLVAR
+      hills: es/gnn/es380_agi_halpha_s7/HILLS
+      deck: es/gnn/es380_agi_halpha_s7/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s7/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s7/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s7/lmp.log
+  - name: gnn_halpha_s8
+    files: [es/gnn/es380_agi_halpha_s8/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 8: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95008) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s8/COLVAR
+      hills: es/gnn/es380_agi_halpha_s8/HILLS
+      deck: es/gnn/es380_agi_halpha_s8/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s8/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s8/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s8/lmp.log
+  - name: gnn_halpha_s9
+    files: [es/gnn/es380_agi_halpha_s9/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 9: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95009) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s9/COLVAR
+      hills: es/gnn/es380_agi_halpha_s9/HILLS
+      deck: es/gnn/es380_agi_halpha_s9/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s9/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s9/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s9/lmp.log
+  - name: gnn_halpha_s10
+    files: [es/gnn/es380_agi_halpha_s10/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 10: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95010) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s10/COLVAR
+      hills: es/gnn/es380_agi_halpha_s10/HILLS
+      deck: es/gnn/es380_agi_halpha_s10/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s10/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s10/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s10/lmp.log
+  - name: gnn_halpha_s11
+    files: [es/gnn/es380_agi_halpha_s11/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 11: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95011) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s11/COLVAR
+      hills: es/gnn/es380_agi_halpha_s11/HILLS
+      deck: es/gnn/es380_agi_halpha_s11/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s11/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s11/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s11/lmp.log
+  - name: gnn_halpha_s12
+    files: [es/gnn/es380_agi_halpha_s12/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 12: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95012) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s12/COLVAR
+      hills: es/gnn/es380_agi_halpha_s12/HILLS
+      deck: es/gnn/es380_agi_halpha_s12/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s12/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s12/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s12/lmp.log
+  - name: gnn_halpha_s13
+    files: [es/gnn/es380_agi_halpha_s13/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 13: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95013) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s13/COLVAR
+      hills: es/gnn/es380_agi_halpha_s13/HILLS
+      deck: es/gnn/es380_agi_halpha_s13/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s13/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s13/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s13/lmp.log
+  - name: gnn_halpha_s14
+    files: [es/gnn/es380_agi_halpha_s14/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 14: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95014) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s14/COLVAR
+      hills: es/gnn/es380_agi_halpha_s14/HILLS
+      deck: es/gnn/es380_agi_halpha_s14/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s14/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s14/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s14/lmp.log
+  - name: gnn_halpha_s15
+    files: [es/gnn/es380_agi_halpha_s15/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 15: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95015) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s15/COLVAR
+      hills: es/gnn/es380_agi_halpha_s15/HILLS
+      deck: es/gnn/es380_agi_halpha_s15/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s15/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s15/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s15/lmp.log
+  - name: gnn_halpha_s16
+    files: [es/gnn/es380_agi_halpha_s16/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 16: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95016) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s16/COLVAR
+      hills: es/gnn/es380_agi_halpha_s16/HILLS
+      deck: es/gnn/es380_agi_halpha_s16/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s16/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s16/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s16/lmp.log
+  - name: gnn_halpha_s17
+    files: [es/gnn/es380_agi_halpha_s17/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 17: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95017) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s17/COLVAR
+      hills: es/gnn/es380_agi_halpha_s17/HILLS
+      deck: es/gnn/es380_agi_halpha_s17/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s17/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s17/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s17/lmp.log
+  - name: gnn_halpha_s18
+    files: [es/gnn/es380_agi_halpha_s18/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 18: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95018) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s18/COLVAR
+      hills: es/gnn/es380_agi_halpha_s18/HILLS
+      deck: es/gnn/es380_agi_halpha_s18/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s18/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s18/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s18/lmp.log
+  - name: gnn_halpha_s19
+    files: [es/gnn/es380_agi_halpha_s19/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 19: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95019) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s19/COLVAR
+      hills: es/gnn/es380_agi_halpha_s19/HILLS
+      deck: es/gnn/es380_agi_halpha_s19/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s19/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s19/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s19/lmp.log
+  - name: gnn_halpha_s20
+    files: [es/gnn/es380_agi_halpha_s20/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, halpha replica 20: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95020) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_halpha_s20/COLVAR
+      hills: es/gnn/es380_agi_halpha_s20/HILLS
+      deck: es/gnn/es380_agi_halpha_s20/plumed_agi_mh1_halpha_380.dat
+      cv_models: [es/gnn/es380_agi_halpha_s20/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_halpha_s20/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_halpha_s20/lmp.log
+  - name: gnn_path_hcp_s1
+    files: [es/gnn/es380_agi_path_hcp_s1/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 1: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95001) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s1/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s1/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s1/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s1/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s1/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s1/lmp.log
+  - name: gnn_path_hcp_s2
+    files: [es/gnn/es380_agi_path_hcp_s2/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 2: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95002) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s2/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s2/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s2/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s2/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s2/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s2/lmp.log
+  - name: gnn_path_hcp_s3
+    files: [es/gnn/es380_agi_path_hcp_s3/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 3: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95003) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s3/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s3/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s3/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s3/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s3/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s3/lmp.log
+  - name: gnn_path_hcp_s4
+    files: [es/gnn/es380_agi_path_hcp_s4/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 4: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95004) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s4/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s4/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s4/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s4/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s4/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s4/lmp.log
+  - name: gnn_path_hcp_s5
+    files: [es/gnn/es380_agi_path_hcp_s5/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 5: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95005) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s5/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s5/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s5/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s5/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s5/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s5/lmp.log
+  - name: gnn_path_hcp_s6
+    files: [es/gnn/es380_agi_path_hcp_s6/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 6: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95006) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s6/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s6/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s6/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s6/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s6/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s6/lmp.log
+  - name: gnn_path_hcp_s7
+    files: [es/gnn/es380_agi_path_hcp_s7/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 7: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95007) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s7/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s7/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s7/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s7/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s7/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s7/lmp.log
+  - name: gnn_path_hcp_s8
+    files: [es/gnn/es380_agi_path_hcp_s8/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 8: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95008) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s8/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s8/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s8/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s8/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s8/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s8/lmp.log
+  - name: gnn_path_hcp_s9
+    files: [es/gnn/es380_agi_path_hcp_s9/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 9: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95009) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s9/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s9/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s9/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s9/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s9/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s9/lmp.log
+  - name: gnn_path_hcp_s10
+    files: [es/gnn/es380_agi_path_hcp_s10/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 10: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95010) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s10/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s10/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s10/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s10/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s10/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s10/lmp.log
+  - name: gnn_path_hcp_s11
+    files: [es/gnn/es380_agi_path_hcp_s11/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 11: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95011) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s11/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s11/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s11/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s11/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s11/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s11/lmp.log
+  - name: gnn_path_hcp_s12
+    files: [es/gnn/es380_agi_path_hcp_s12/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 12: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95012) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s12/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s12/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s12/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s12/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s12/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s12/lmp.log
+  - name: gnn_path_hcp_s13
+    files: [es/gnn/es380_agi_path_hcp_s13/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 13: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95013) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s13/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s13/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s13/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s13/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s13/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s13/lmp.log
+  - name: gnn_path_hcp_s14
+    files: [es/gnn/es380_agi_path_hcp_s14/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 14: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95014) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s14/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s14/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s14/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s14/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s14/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s14/lmp.log
+  - name: gnn_path_hcp_s15
+    files: [es/gnn/es380_agi_path_hcp_s15/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 15: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95015) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s15/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s15/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s15/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s15/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s15/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s15/lmp.log
+  - name: gnn_path_hcp_s16
+    files: [es/gnn/es380_agi_path_hcp_s16/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 16: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95016) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s16/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s16/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s16/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s16/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s16/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s16/lmp.log
+  - name: gnn_path_hcp_s17
+    files: [es/gnn/es380_agi_path_hcp_s17/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 17: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95017) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s17/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s17/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s17/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s17/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s17/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s17/lmp.log
+  - name: gnn_path_hcp_s18
+    files: [es/gnn/es380_agi_path_hcp_s18/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 18: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95018) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s18/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s18/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s18/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s18/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s18/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s18/lmp.log
+  - name: gnn_path_hcp_s19
+    files: [es/gnn/es380_agi_path_hcp_s19/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 19: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95019) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s19/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s19/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s19/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s19/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s19/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s19/lmp.log
+  - name: gnn_path_hcp_s20
+    files: [es/gnn/es380_agi_path_hcp_s20/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_hcp replica 20: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95020) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_cubic.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_hcp_s20/COLVAR
+      hills: es/gnn/es380_agi_path_hcp_s20/HILLS
+      deck: es/gnn/es380_agi_path_hcp_s20/plumed_agi_mh1_path_hcp_380.dat
+      cv_models: [es/gnn/es380_agi_path_hcp_s20/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_hcp_s20/cv_agi_mh1_hcp.pt]
+      log: es/gnn/es380_agi_path_hcp_s20/lmp.log
+  - name: gnn_path_cubic_s1
+    files: [es/gnn/es380_agi_path_cubic_s1/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_cubic replica 1: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95001) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_hcp.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_cubic_s1/COLVAR
+      hills: es/gnn/es380_agi_path_cubic_s1/HILLS
+      deck: es/gnn/es380_agi_path_cubic_s1/plumed_agi_mh1_path_cubic_380.dat
+      cv_models: [es/gnn/es380_agi_path_cubic_s1/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_cubic_s1/cv_agi_mh1_cubic.pt]
+      log: es/gnn/es380_agi_path_cubic_s1/lmp.log
+  - name: gnn_path_cubic_s2
+    files: [es/gnn/es380_agi_path_cubic_s2/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_cubic replica 2: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95002) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_hcp.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_cubic_s2/COLVAR
+      hills: es/gnn/es380_agi_path_cubic_s2/HILLS
+      deck: es/gnn/es380_agi_path_cubic_s2/plumed_agi_mh1_path_cubic_380.dat
+      cv_models: [es/gnn/es380_agi_path_cubic_s2/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_cubic_s2/cv_agi_mh1_cubic.pt]
+      log: es/gnn/es380_agi_path_cubic_s2/lmp.log
+  - name: gnn_path_cubic_s3
+    files: [es/gnn/es380_agi_path_cubic_s3/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_cubic replica 3: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95003) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_hcp.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_cubic_s3/COLVAR
+      hills: es/gnn/es380_agi_path_cubic_s3/HILLS
+      deck: es/gnn/es380_agi_path_cubic_s3/plumed_agi_mh1_path_cubic_380.dat
+      cv_models: [es/gnn/es380_agi_path_cubic_s3/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_cubic_s3/cv_agi_mh1_cubic.pt]
+      log: es/gnn/es380_agi_path_cubic_s3/lmp.log
+  - name: gnn_path_cubic_s4
+    files: [es/gnn/es380_agi_path_cubic_s4/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias through PLUMED (fix plumed)"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, ML-IAP cuEquivariance fp32 export", hash: "sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d", file: mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, graph-network CV (research repository), written 2026-09 (s1-s8 of halpha and path_hcp, path_cubic) and 2026-11 (halpha and path_hcp s9-s20)"
+    notes: "Graph-network-CV metadynamics, path_cubic replica 4: the research repository's stage1_mace_es/runs/mh1_es_agi_T.in (TK 380, velocity seed 95004) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT (not dumped), reset_timestep 0, then 1 ns biased, so frame 0 is the first biased step. cv_models are the two CV files the deck loads; the launch script also copied cv_agi_mh1_hcp.pt into the run folder, which the deck does not load."
+    companions:
+      colvar: es/gnn/es380_agi_path_cubic_s4/COLVAR
+      hills: es/gnn/es380_agi_path_cubic_s4/HILLS
+      deck: es/gnn/es380_agi_path_cubic_s4/plumed_agi_mh1_path_cubic_380.dat
+      cv_models: [es/gnn/es380_agi_path_cubic_s4/cv_agi_mh1_alpha.pt, es/gnn/es380_agi_path_cubic_s4/cv_agi_mh1_cubic.pt]
+      log: es/gnn/es380_agi_path_cubic_s4/lmp.log
+  - name: latent_halpha_s1
+    files: [es/latent/esml380mlp64_agi_halpha_s1/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 1: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95001) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s1/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s1/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s1/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s1/lmp.log
+  - name: latent_halpha_s2
+    files: [es/latent/esml380mlp64_agi_halpha_s2/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 2: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95002) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s2/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s2/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s2/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s2/lmp.log
+  - name: latent_halpha_s3
+    files: [es/latent/esml380mlp64_agi_halpha_s3/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 3: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95003) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s3/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s3/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s3/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s3/lmp.log
+  - name: latent_halpha_s4
+    files: [es/latent/esml380mlp64_agi_halpha_s4/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 4: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95004) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s4/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s4/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s4/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s4/lmp.log
+  - name: latent_halpha_s5
+    files: [es/latent/esml380mlp64_agi_halpha_s5/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 5: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95005) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s5/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s5/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s5/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s5/lmp.log
+  - name: latent_halpha_s6
+    files: [es/latent/esml380mlp64_agi_halpha_s6/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 6: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95006) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s6/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s6/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s6/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s6/lmp.log
+  - name: latent_halpha_s7
+    files: [es/latent/esml380mlp64_agi_halpha_s7/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 7: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95007) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s7/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s7/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s7/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s7/lmp.log
+  - name: latent_halpha_s8
+    files: [es/latent/esml380mlp64_agi_halpha_s8/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 8: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95008) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s8/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s8/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s8/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s8/lmp.log
+  - name: latent_halpha_s9
+    files: [es/latent/esml380mlp64_agi_halpha_s9/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 9: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95009) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s9/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s9/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s9/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s9/lmp.log
+  - name: latent_halpha_s10
+    files: [es/latent/esml380mlp64_agi_halpha_s10/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 10: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95010) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s10/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s10/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s10/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s10/lmp.log
+  - name: latent_halpha_s11
+    files: [es/latent/esml380mlp64_agi_halpha_s11/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 11: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95011) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s11/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s11/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s11/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s11/lmp.log
+  - name: latent_halpha_s12
+    files: [es/latent/esml380mlp64_agi_halpha_s12/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 12: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95012) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s12/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s12/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s12/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s12/lmp.log
+  - name: latent_halpha_s13
+    files: [es/latent/esml380mlp64_agi_halpha_s13/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 13: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95013) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s13/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s13/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s13/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s13/lmp.log
+  - name: latent_halpha_s14
+    files: [es/latent/esml380mlp64_agi_halpha_s14/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 14: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95014) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s14/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s14/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s14/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s14/lmp.log
+  - name: latent_halpha_s15
+    files: [es/latent/esml380mlp64_agi_halpha_s15/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 15: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95015) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s15/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s15/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s15/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s15/lmp.log
+  - name: latent_halpha_s16
+    files: [es/latent/esml380mlp64_agi_halpha_s16/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 16: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95016) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s16/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s16/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s16/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s16/lmp.log
+  - name: latent_halpha_s17
+    files: [es/latent/esml380mlp64_agi_halpha_s17/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 17: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95017) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s17/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s17/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s17/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s17/lmp.log
+  - name: latent_halpha_s18
+    files: [es/latent/esml380mlp64_agi_halpha_s18/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 18: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95018) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s18/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s18/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s18/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s18/lmp.log
+  - name: latent_halpha_s19
+    files: [es/latent/esml380mlp64_agi_halpha_s19/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 19: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95019) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s19/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s19/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s19/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s19/lmp.log
+  - name: latent_halpha_s20
+    files: [es/latent/esml380mlp64_agi_halpha_s20/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 20: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95020) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s20/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s20/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s20/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s20/lmp.log
+  - name: latent_halpha_s21
+    files: [es/latent/esml380mlp64_agi_halpha_s21/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 21: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95021) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s21/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s21/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s21/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s21/lmp.log
+  - name: latent_halpha_s22
+    files: [es/latent/esml380mlp64_agi_halpha_s22/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 22: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95022) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s22/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s22/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s22/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s22/lmp.log
+  - name: latent_halpha_s23
+    files: [es/latent/esml380mlp64_agi_halpha_s23/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 23: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95023) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s23/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s23/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s23/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s23/lmp.log
+  - name: latent_halpha_s24
+    files: [es/latent/esml380mlp64_agi_halpha_s24/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 24: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95024) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s24/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s24/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s24/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s24/lmp.log
+  - name: latent_halpha_s25
+    files: [es/latent/esml380mlp64_agi_halpha_s25/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 25: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95025) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s25/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s25/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s25/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s25/lmp.log
+  - name: latent_halpha_s26
+    files: [es/latent/esml380mlp64_agi_halpha_s26/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 26: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95026) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s26/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s26/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s26/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s26/lmp.log
+  - name: latent_halpha_s27
+    files: [es/latent/esml380mlp64_agi_halpha_s27/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 27: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95027) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s27/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s27/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s27/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s27/lmp.log
+  - name: latent_halpha_s28
+    files: [es/latent/esml380mlp64_agi_halpha_s28/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 28: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95028) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s28/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s28/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s28/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s28/lmp.log
+  - name: latent_halpha_s29
+    files: [es/latent/esml380mlp64_agi_halpha_s29/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 29: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95029) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s29/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s29/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s29/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s29/lmp.log
+  - name: latent_halpha_s30
+    files: [es/latent/esml380mlp64_agi_halpha_s30/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 30: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95030) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s30/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s30/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s30/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s30/lmp.log
+  - name: latent_halpha_s31
+    files: [es/latent/esml380mlp64_agi_halpha_s31/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 31: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95031) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s31/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s31/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s31/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s31/lmp.log
+  - name: latent_halpha_s32
+    files: [es/latent/esml380mlp64_agi_halpha_s32/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, halpha replica 32: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95032) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_halpha_s32/COLVAR
+      hills: es/latent/esml380mlp64_agi_halpha_s32/HILLS
+      deck: es/latent/esml380mlp64_agi_halpha_s32/plumed.dat
+      log: es/latent/esml380mlp64_agi_halpha_s32/lmp.log
+  - name: latent_path_hcp_s1
+    files: [es/latent/esml380mlp64_agi_path_hcp_s1/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 1: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95001) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s1/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s1/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s1/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s1/lmp.log
+  - name: latent_path_hcp_s2
+    files: [es/latent/esml380mlp64_agi_path_hcp_s2/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 2: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95002) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s2/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s2/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s2/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s2/lmp.log
+  - name: latent_path_hcp_s3
+    files: [es/latent/esml380mlp64_agi_path_hcp_s3/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 3: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95003) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s3/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s3/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s3/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s3/lmp.log
+  - name: latent_path_hcp_s4
+    files: [es/latent/esml380mlp64_agi_path_hcp_s4/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 4: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95004) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s4/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s4/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s4/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s4/lmp.log
+  - name: latent_path_hcp_s5
+    files: [es/latent/esml380mlp64_agi_path_hcp_s5/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 5: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95005) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s5/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s5/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s5/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s5/lmp.log
+  - name: latent_path_hcp_s6
+    files: [es/latent/esml380mlp64_agi_path_hcp_s6/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 6: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95006) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s6/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s6/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s6/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s6/lmp.log
+  - name: latent_path_hcp_s7
+    files: [es/latent/esml380mlp64_agi_path_hcp_s7/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 7: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95007) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s7/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s7/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s7/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s7/lmp.log
+  - name: latent_path_hcp_s8
+    files: [es/latent/esml380mlp64_agi_path_hcp_s8/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_hcp replica 8: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95008) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_hcp_s8/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_hcp_s8/HILLS
+      deck: es/latent/esml380mlp64_agi_path_hcp_s8/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_hcp_s8/lmp.log
+  - name: latent_path_cubic_s1
+    files: [es/latent/esml380mlp64_agi_path_cubic_s1/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 1: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95001) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s1/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s1/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s1/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s1/lmp.log
+  - name: latent_path_cubic_s2
+    files: [es/latent/esml380mlp64_agi_path_cubic_s2/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 2: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95002) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s2/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s2/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s2/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s2/lmp.log
+  - name: latent_path_cubic_s3
+    files: [es/latent/esml380mlp64_agi_path_cubic_s3/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 3: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95003) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s3/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s3/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s3/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s3/lmp.log
+  - name: latent_path_cubic_s4
+    files: [es/latent/esml380mlp64_agi_path_cubic_s4/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 4: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95004) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s4/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s4/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s4/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s4/lmp.log
+  - name: latent_path_cubic_s5
+    files: [es/latent/esml380mlp64_agi_path_cubic_s5/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 5: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95005) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s5/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s5/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s5/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s5/lmp.log
+  - name: latent_path_cubic_s6
+    files: [es/latent/esml380mlp64_agi_path_cubic_s6/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 6: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95006) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s6/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s6/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s6/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s6/lmp.log
+  - name: latent_path_cubic_s7
+    files: [es/latent/esml380mlp64_agi_path_cubic_s7/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 7: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95007) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s7/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s7/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s7/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s7/lmp.log
+  - name: latent_path_cubic_s8
+    files: [es/latent/esml380mlp64_agi_path_cubic_s8/traj.lammpstrj]
+    format: lammps-dump-text
+    n_atoms: 512
+    type_map: {1: Ag, 2: I}
+    timestep_fs: 100
+    integration_timestep_fs: 1
+    temperature_K: 380
+    ensemble: "NPT, Nose-Hoover thermostat damping 0.1 ps, triclinic (tri) barostat at 1 bar, damping 1.0 ps; well-tempered metadynamics bias inside the ML-IAP pair style"
+    pressure_bar: 1.0
+    n_frames: 10001
+    has_velocities: true
+    potential: {name: "MACE-MH-1, matpes_r2scan head, inside the biased ML-IAP model of the latent campaign (MACE-MH-1, latent CV and bias in one pair style)", hash: "sha256:7def9c77e13cb262215a0f843019ae7418d8db24c604253b7de3284e8fa6ac4e", file: mles_ml380mlp64.pt}
+    produced_by: "AgI 380 K enhanced-sampling campaign, MACE-latent CV (research repository), written 2026-11"
+    notes: "MACE-latent-CV metadynamics, path_cubic replica 8: the research repository's stage1_mace_latent_es/runs/mles_es_agi.in (TK 380, velocity seed 95008) from es/agi/alpha_380K_npt companion start_data; 10 ps unbiased NPT with mace-mh-1_matpes_r2scan-mliap_cueq_fp32.pt (sha256:cc0d7f58eaa27f8061cf6ed9670b42e651f10aee2481a9bd13c06e2726a7ff5d, not dumped), reset_timestep 0, then 1 ns with the biased model mles_ml380mlp64.pt, which reads the deck's METAD settings; the deck's METATOMIC lines only declare the CV labels (MODEL=IN_MODEL_LATENT_CV_NOT_A_FILE)."
+    companions:
+      colvar: es/latent/esml380mlp64_agi_path_cubic_s8/COLVAR
+      hills: es/latent/esml380mlp64_agi_path_cubic_s8/HILLS
+      deck: es/latent/esml380mlp64_agi_path_cubic_s8/plumed.dat
+      log: es/latent/esml380mlp64_agi_path_cubic_s8/lmp.log

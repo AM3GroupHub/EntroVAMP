@@ -1,0 +1,16 @@
+# S_vib of alpha-Li3PS4 at 1000 K (run/04_svib.sh); the MD run alpha_1000K of the md/ manifest
+# gives the files, 6 fs per frame, the temperature and the cut. The recipe: Hann-windowed
+# 2048-frame segments (segment_frames) and the trapezoid from 1e-12 eV (quadrature), unlike the
+# AgI recipe; pinned in expected/lps_svib.json. Checked on a synthetic spectrum on a bare clone;
+# the reference spectra are not distributed.
+route: vacf
+md_run: li3ps4/alpha_1000K
+mass_amu: {Li: 6.941, P: 30.974, S: 32.065}  # the reference recipe's masses
+window: hann                   # applied to each segment
+remove_com: true               # frame by frame, before the split into segments
+segment_frames: 2048           # the reference Welch segments; do not "improve" to one window
+kind: classical                # the paper's method; the quantum value is beside it in the report
+quadrature: trapezoid          # the reference integral, kept as it is
+low_e_cut_eV: 1.0e-12          # the reference floor; not a choice, see above
+on_negative: drop              # inert on an rFFT axis; as the AgI configs
+report_weight_below_cut: true

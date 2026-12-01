@@ -1,0 +1,77 @@
+# The engine input of run/09_md_latent.sh: one AgI metadynamics run of the latent campaign,
+# the bias computed inside the pair style (the model file of run/08_mliap_latent.sh, the
+# deck through MLES_DECK). Unbiased NPT-tri thermalisation with the plain potential,
+# reset_timestep 0, then the biased model. run/09_md_latent.sh passes every -var.
+
+log lmp.log
+
+units           metal
+atom_style      atomic
+atom_modify     map yes        # BEFORE read_data
+newton          on
+boundary        p p p
+variable        TK index 380.0
+variable        startfile index MUST_BE_SET_WITH_-var_startfile
+read_data       ${startfile}
+
+variable        seed  index 1
+variable        vseed equal 95000+${seed}
+
+variable        model     index MUST_BE_SET_WITH_-var_model
+variable        biasmodel index MUST_BE_SET_WITH_-var_biasmodel
+
+timestep        0.001
+
+variable        mlesdeck getenv MLES_DECK
+variable        mlesdeckok equal is_file(${mlesdeck})
+if "${mlesdeckok} == 0" then &
+  "print 'SENTINEL-FAIL MLES_DECK=[${mlesdeck}] is not a readable file -- export MLES_DECK=plumed.dat (the arm deck, relative to the run cwd)'" &
+  "quit 1"
+
+variable        mlesdt getenv MLES_DT_PS
+variable        mlesdtps equal 0${mlesdt}
+if "$(abs(v_mlesdtps-dt)) > 1e-12" then &
+  "print 'SENTINEL-FAIL MLES_DT_PS=[${mlesdt}] != timestep $(dt) ps -- export MLES_DT_PS=$(dt)'" &
+  "quit 1"
+
+group           Ag type 1
+group           I  type 2
+variable        nAg equal count(Ag)
+variable        nI  equal count(I)
+if "${nAg} != 256 || ${nI} != 256" then &
+  "print 'SENTINEL-FAIL atom counts: Ag=${nAg} I=${nI}, expected 256/256'" &
+  "quit 1"
+
+pair_style      mliap unified ${model} no
+pair_coeff      * * Ag I
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+thermo          250
+thermo_style    custom step temp press pe vol density lx ly lz xy xz yz
+
+velocity        all create ${TK} ${vseed} mom yes rot yes dist gaussian
+
+fix             ensth all npt temp ${TK} ${TK} 0.1 tri 1.0 1.0 1.0
+run             ${nthermo}
+unfix           ensth
+reset_timestep  0
+
+thermo          500
+
+pair_style      none
+pair_style      mliap unified ${biasmodel} no
+pair_coeff      * * Ag I
+
+fix             ens all npt temp ${TK} ${TK} 0.1 tri 1.0 1.0 1.0
+
+restart         100000 tmp1.restart tmp2.restart
+
+dump            traj all custom ${dumpstride} traj.lammpstrj id type x y z vx vy vz
+dump_modify     traj sort id
+
+run             ${nsteps}
+
+write_data      final.data
+print "DONE mles_es_agi seed=${seed} MLES_DECK=${mlesdeck} biasmodel=${biasmodel} pe=$(pe) temp=$(temp) press=$(press)"

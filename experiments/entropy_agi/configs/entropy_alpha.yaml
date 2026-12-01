@@ -1,0 +1,15 @@
+# S_config of alpha-AgI at 400 K (tab:agi_entropy). m (first_shell_cn), the
+# decision window and the report window come from ../system.yaml's phase; a key here
+# overrides them. alpha is exchangeable: S_config = S_atom, S_loc null.
+# the run's encode cache, under $ENTROVAMP_DATA (the tree holding Data/ and checkpoints/)
+run_dir: checkpoints/checkpoints_AgI/AgI_persite_alpha_KAg5_I1_lag30_seed42_20260528_021227/encode_cache
+element: Ag                    # K_I = 1 by construction, so iodine contributes 0
+phase: alpha
+stride: 1
+# the report, relative to this experiment (git-ignored)
+out: _reproduce/entropy_alpha.json
+# where `entrovamp diagnose` writes its JSON, log and figures
+diagnose_out: diagnose/entropy_alpha.json
+# read by `entrovamp diagnose` only: the K rule's lag scan from the training lag (train_alpha.yaml)
+lag_scan:
+  lag_min: 30  # frames

@@ -1,0 +1,13 @@
+# S_vib through a config: the same settings as run/05_svib.sh's config-free command, for a
+# run that has a system.yaml and a data root.
+route: vacf
+traj_file: traj.dump           # under system.yaml's data_root, under the data root
+dt_fs: 10                      # = system.yaml's timestep_fs
+T_K: 400
+kind: classical
+quadrature: exact
+low_e_cut_eV: 0                # the exact integral runs from E = 0
+window: hann
+remove_com: true
+# no mass_amu: each species' standard atomic weight (ase.data.atomic_masses)
+out: _work/svib_hcp_config.json

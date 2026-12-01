@@ -1,0 +1,124 @@
+run,polymorph,temperature_K,velocity_seed,run_set
+gamma_300K,gamma,300,42,main grid
+gamma_325K,gamma,325,42,main grid
+gamma_350K,gamma,350,42,main grid
+gamma_375K,gamma,375,42,main grid
+gamma_400K,gamma,400,42,main grid
+gamma_425K,gamma,425,42,main grid
+gamma_450K,gamma,450,42,main grid
+gamma_475K,gamma,475,42,main grid
+gamma_500K,gamma,500,42,main grid
+gamma_525K,gamma,525,42,main grid
+gamma_550K,gamma,550,42,main grid
+gamma_575K,gamma,575,42,main grid
+gamma_600K,gamma,600,42,main grid
+gamma_625K,gamma,625,42,main grid
+gamma_650K,gamma,650,42,main grid
+gamma_675K,gamma,675,42,main grid
+gamma_700K,gamma,700,42,main grid
+gamma_725K,gamma,725,42,main grid
+gamma_750K,gamma,750,42,main grid
+gamma_775K,gamma,775,42,main grid
+gamma_800K,gamma,800,42,main grid
+gamma_850K,gamma,850,42,main grid
+gamma_900K,gamma,900,42,main grid
+gamma_950K,gamma,950,42,main grid
+gamma_1000K,gamma,1000,42,main grid
+beta_300K,beta,300,42,main grid
+beta_325K,beta,325,42,main grid
+beta_350K,beta,350,42,main grid
+beta_375K,beta,375,42,main grid
+beta_400K,beta,400,42,main grid
+beta_425K,beta,425,42,main grid
+beta_450K,beta,450,42,main grid
+beta_475K,beta,475,42,main grid
+beta_500K,beta,500,42,main grid
+beta_525K,beta,525,42,main grid
+beta_550K,beta,550,42,main grid
+beta_575K,beta,575,42,main grid
+beta_600K,beta,600,42,main grid
+beta_625K,beta,625,42,main grid
+beta_650K,beta,650,42,main grid
+beta_675K,beta,675,42,main grid
+beta_700K,beta,700,42,main grid
+beta_725K,beta,725,42,main grid
+beta_750K,beta,750,42,main grid
+beta_775K,beta,775,42,main grid
+beta_800K,beta,800,42,main grid
+beta_850K,beta,850,42,main grid
+beta_900K,beta,900,42,main grid
+beta_950K,beta,950,42,main grid
+beta_1000K,beta,1000,42,main grid
+alpha_300K,alpha,300,42,main grid
+alpha_325K,alpha,325,42,main grid
+alpha_350K,alpha,350,42,main grid
+alpha_375K,alpha,375,42,main grid
+alpha_400K,alpha,400,42,main grid
+alpha_425K,alpha,425,42,main grid
+alpha_450K,alpha,450,42,main grid
+alpha_475K,alpha,475,42,main grid
+alpha_500K,alpha,500,42,main grid
+alpha_525K,alpha,525,42,main grid
+alpha_550K,alpha,550,42,main grid
+alpha_575K,alpha,575,42,main grid
+alpha_600K,alpha,600,42,main grid
+alpha_625K,alpha,625,42,main grid
+alpha_650K,alpha,650,42,main grid
+alpha_675K,alpha,675,42,main grid
+alpha_700K,alpha,700,42,main grid
+alpha_725K,alpha,725,42,main grid
+alpha_750K,alpha,750,42,main grid
+alpha_775K,alpha,775,42,main grid
+alpha_800K,alpha,800,42,main grid
+alpha_850K,alpha,850,42,main grid
+alpha_900K,alpha,900,42,main grid
+alpha_950K,alpha,950,42,main grid
+alpha_1000K,alpha,1000,42,main grid
+gamma_312p5K,gamma,312.5,42,dense grid
+gamma_337p5K,gamma,337.5,42,dense grid
+gamma_362p5K,gamma,362.5,42,dense grid
+gamma_387p5K,gamma,387.5,42,dense grid
+beta_312p5K,beta,312.5,42,dense grid
+beta_337p5K,beta,337.5,42,dense grid
+beta_362p5K,beta,362.5,42,dense grid
+beta_387p5K,beta,387.5,42,dense grid
+alpha_312p5K,alpha,312.5,42,dense grid
+alpha_337p5K,alpha,337.5,42,dense grid
+alpha_362p5K,alpha,362.5,42,dense grid
+alpha_387p5K,alpha,387.5,42,dense grid
+alpha_300K_s43,alpha,300,43,alpha repeat runs
+alpha_300K_s44,alpha,300,44,alpha repeat runs
+alpha_300K_s45,alpha,300,45,alpha repeat runs
+alpha_300K_s46,alpha,300,46,alpha repeat runs
+alpha_312p5K_s43,alpha,312.5,43,alpha repeat runs
+alpha_312p5K_s44,alpha,312.5,44,alpha repeat runs
+alpha_312p5K_s45,alpha,312.5,45,alpha repeat runs
+alpha_312p5K_s46,alpha,312.5,46,alpha repeat runs
+alpha_325K_s43,alpha,325,43,alpha repeat runs
+alpha_325K_s44,alpha,325,44,alpha repeat runs
+alpha_325K_s45,alpha,325,45,alpha repeat runs
+alpha_325K_s46,alpha,325,46,alpha repeat runs
+alpha_337p5K_s43,alpha,337.5,43,alpha repeat runs
+alpha_337p5K_s44,alpha,337.5,44,alpha repeat runs
+alpha_337p5K_s45,alpha,337.5,45,alpha repeat runs
+alpha_337p5K_s46,alpha,337.5,46,alpha repeat runs
+alpha_350K_s43,alpha,350,43,alpha repeat runs
+alpha_350K_s44,alpha,350,44,alpha repeat runs
+alpha_350K_s45,alpha,350,45,alpha repeat runs
+alpha_350K_s46,alpha,350,46,alpha repeat runs
+alpha_362p5K_s43,alpha,362.5,43,alpha repeat runs
+alpha_362p5K_s44,alpha,362.5,44,alpha repeat runs
+alpha_362p5K_s45,alpha,362.5,45,alpha repeat runs
+alpha_362p5K_s46,alpha,362.5,46,alpha repeat runs
+alpha_375K_s43,alpha,375,43,alpha repeat runs
+alpha_375K_s44,alpha,375,44,alpha repeat runs
+alpha_375K_s45,alpha,375,45,alpha repeat runs
+alpha_375K_s46,alpha,375,46,alpha repeat runs
+alpha_387p5K_s43,alpha,387.5,43,alpha repeat runs
+alpha_387p5K_s44,alpha,387.5,44,alpha repeat runs
+alpha_387p5K_s45,alpha,387.5,45,alpha repeat runs
+alpha_387p5K_s46,alpha,387.5,46,alpha repeat runs
+alpha_400K_s43,alpha,400,43,alpha repeat runs
+alpha_400K_s44,alpha,400,44,alpha repeat runs
+alpha_400K_s45,alpha,400,45,alpha repeat runs
+alpha_400K_s46,alpha,400,46,alpha repeat runs

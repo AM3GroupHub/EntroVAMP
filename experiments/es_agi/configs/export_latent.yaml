@@ -1,0 +1,49 @@
+# The latent campaign's three floored-KL class CVs: the same scalar as export.yaml, with the
+# logits of a state head on the per-atom features of the frozen MACE-MH-1 encoder. The head
+# is the released one (run/01_fetch.sh links it); the feature subset is cut from a feature
+# store of about 119 GB, not released. The files bake the recorded q_ref; it writes
+# cv_params.pt and the manifest: the CV runs inside the MD engine (run/08_mliap_latent.sh).
+system: ../system.yaml
+kind: floored_kl
+features:
+  subset: agi_es/mace_mh1_latent_subset
+  head_run: agi_es/kag14_380_mlp64_s42
+  head: head.pt
+symbol: Ag
+references: [alpha, cubic, hcp]
+eps: {alpha: 0.01, cubic: 0.003, hcp: 0.0001}
+bake: recorded
+q_ref_recorded:
+  alpha: [0.12977689643402118, 0.20643877862324625, 0.040334237545429495, 0.038355061974503495,
+          0.3822716015578048, 0.018834296680880252, 0.03209874197594498, 0.022871092631074785,
+          0.019363144905839683, 0.011665999285730427, 0.026223185766655357, 0.038247855509265384,
+          0.01247852323484274, 0.02104058387476315]
+  cubic: [0.0006676813448710854, 0.0005572996620810779, 0.0002043130394577853, 0.0005942475375045194,
+          0.0054189428610033705, 0.016007260051924717, 0.036559535905902246, 0.007849995633734768,
+          0.7092139106965675, 0.017989706663150654, 0.001444620014785404, 0.16286461777891487,
+          0.03944901837569645, 0.0011788504344178025]
+  hcp: [0.0017194389844655022, 0.004158246069858329, 0.0017918664553796307, 0.002249371472608393,
+        0.04514882236201241, 0.021821693041740038, 0.01809393653047881, 0.015816509802224456,
+        0.11986573627271321, 0.025407165127955468, 0.0016584692674437844, 0.6274671563302712,
+        0.11377857394518119, 0.0010230143376641404]
+# the basin-anchor table the campaign measured, from which the latent decks are
+# computed; the export's own anchors go to the manifest
+anchors_recorded:
+  alpha:
+    s_alpha: {mean: 0.4063028348712927, sd: 0.02017165969442873}
+    s_cubic: {mean: 3.9016266623202864, sd: 0.027003512623143548}
+    s_hcp: {mean: 7.026294065813721, sd: 0.0963430280009316}
+  cubic:
+    s_alpha: {mean: 3.726980169956099, sd: 0.09290409070012319}
+    s_cubic: {mean: 0.7860120131682669, sd: 0.08858513640651308}
+    s_hcp: {mean: 6.59181399787935, sd: 0.08954986368600415}
+  hcp:
+    s_alpha: {mean: 3.493295580955188, sd: 0.17068008285408326}
+    s_cubic: {mean: 4.078559993948775, sd: 0.17875114115565005}
+    s_hcp: {mean: 1.4888177385494628, sd: 0.38441466171749883}
+q_ref_target_frames: 2000
+anchor_frames: 501
+batch_size: 64
+device: cpu
+out_dir: _export_latent
+manifest: _export_latent/export_manifest.json

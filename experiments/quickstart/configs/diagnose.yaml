@@ -1,0 +1,9 @@
+# Are the learned states usable? The same run, element and windows as entropy.yaml, so the
+# diagnosis reuses step 3's report.
+run_dir: null                    # 04_diagnose.sh passes the run folder's encode cache
+traj_file: .cache_traj.npz
+element: Ag
+phase: hcp
+lag_scan:
+  lag_min: 5                     # the training lag, frames (configs/train.yaml)
+# no diagnose_out: everything goes to the run folder's diagnose/

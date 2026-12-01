@@ -1,0 +1,16 @@
+# S_vib of superionic alpha AgI at 400 K, run by `entrovamp svib` (run/04_svib.sh); the
+# paper's value is 69.482 J/(K mol of atoms) (SI tab:agi_entropy). The recipe: frames
+# 60000..200000, one Hann window, the classical harmonic entropy integrated exactly from E = 0.
+# It differs from the Li3PS4 recipe on purpose in segment_frames and quadrature.
+route: vacf                    # velocities -> DOS -> S, not a precomputed DOS file
+md_run: agi/alpha_400K  # md/agi/results/manifest.yaml gives the dump, 10 fs per frame, 400 K, the type map
+mass_amu: {Ag: 107.8682, I: 126.90447}  # two species, so a mapping
+window: hann                   # one window over the whole 0.6-2.0 ns record
+remove_com: true               # frame by frame, before the spectrum
+skip_frames: 60000             # first frame kept: 0.6 ns at 10 fs per frame
+kind: classical                # the paper's AgI column is the classical harmonic entropy
+quadrature: exact              # g linear between frequency points, integrated exactly
+low_e_cut_eV: 0                # no cut: the exact integral runs from E = 0
+on_negative: drop  # inert on an rFFT axis
+report_weight_below_cut: true
+out: _reproduce/svib_alpha.json

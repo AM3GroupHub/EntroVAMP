@@ -1,0 +1,30 @@
+# AgI at 400 K, MACE-MH-1 (matpes-r2scan) LAMMPS NVT, 2 ns per phase.
+name: AgI
+data_root: Data/AgI             # relative to the root that also holds checkpoints/
+timestep_fs: 10                  # 10 fs between dumped frames
+# LAMMPS type -> atomic number; type 1 is silver (data/tiny/README.md)
+type_map: {1: 47, 2: 53}
+contiguous: false
+max_frames: null
+# decision window, frames: the paper's runs' own train + val split, 120000 + 20000
+sieve_frames: 140000
+# report window: drop the leading 30% (the AgI analysis records' 'last70')
+start_frac: 0.3
+phases:
+  alpha:
+    files: [alpha-AgI-NVT-400K.dump]
+    temperature_K: 400
+    first_shell_cn: {Ag: 12}
+    note: >-
+      Superionic alpha-AgI: BCC iodine sublattice, mobile Ag. Exchangeable by the
+      sieve, so S_config = S_atom (the table prints m = 0 in its row).
+  cubic:
+    files: [cubic-AgI-NVT-400K.dump]
+    temperature_K: 400
+    first_shell_cn: {Ag: 12}
+    note: Ordered; S_loc quoted at the crystallographic first shell m = 12.
+  hcp:
+    files: [hcp-AgI-NVT-400K.dump]
+    temperature_K: 400
+    first_shell_cn: {Ag: 12}
+    note: Ordered; S_loc quoted at the crystallographic first shell m = 12.
