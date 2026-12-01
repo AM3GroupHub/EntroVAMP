@@ -1,9 +1,9 @@
 <h1 align="center">EntroVAMP</h1>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2611.39626"><img alt="arXiv: 2611.39626" src="https://img.shields.io/badge/arXiv-2611.39626-B31B1B?logo=arxiv&logoColor=white"></a>
   <a href="LICENSE"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-blue"></a>
   <a href="pyproject.toml"><img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
-  <a href="#documentation"><img alt="Documentation" src="https://img.shields.io/badge/docs-pages-0A7BBB"></a>
 </p>
 
 <p align="center">
@@ -89,7 +89,9 @@ If you use EntroVAMP, please cite:
   title  = {Linking information entropy to atomistic thermodynamics by dynamically coarse-graining graph latent representations},
   author = {Chen, Mengyi and Wang, Xintian and Zhang, Zihan and Li, Qianxiao and Zhong, Peichen},
   year   = {2026},
-  note   = {arXiv preprint}
+  eprint = {2611.39626},
+  archivePrefix = {arXiv},
+  primaryClass  = {cond-mat.stat-mech}
 }
 ```
 
